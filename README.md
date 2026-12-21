@@ -38,7 +38,11 @@ All patches are opt-in.
 | Hide automatic paid greeting | Hides the automatic paid greeting and two starter offers. The shop stays available. |
 
 <!-- PATCHES_START -->
-The detailed list is generated automatically at the first release.
+> **[v1.0.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**9 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+
+| # | App | Patches | Version | Package |
+|---|---|---|---|---|
+| 1 | [**Harry Potter: Hogwarts Mystery**](PATCHES.md#harry-potter-hogwarts-mystery-comtinycopotter) | 9 | `experimental 7.4.2` | [`com.tinyco.potter`](https://play.google.com/store/apps/details?id=com.tinyco.potter) |
 <!-- PATCHES_END -->
 
 ## Status and warnings
