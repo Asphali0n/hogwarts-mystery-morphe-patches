@@ -1,3 +1,9 @@
+## [1.6.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.5.0...v1.6.0) (2026-12-22)
+
+### ✨ New Features
+
+* tt ([1cb402e](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/commit/1cb402ee0d851d87ab322e63470ad9048d99a6f9))
+
 ## [1.5.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.4.0...v1.5.0) (2026-12-22)
 
 ### ✨ New Features
