@@ -1,5 +1,5 @@
 # R8 rules shared by all extensions (applied in settings.gradle.kts).
-# The Hogwarts Mystery patches edit native code only and ship no extension today.
+# savetransfer is the only extension; the manifest refers to its provider by name.
 
 -dontobfuscate
 -dontoptimize

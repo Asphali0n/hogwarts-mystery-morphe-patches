@@ -36,6 +36,7 @@ All patches are opt-in.
 | Quicker reward reveals | Shortens three pauses in the reward reveal screen. |
 | Quicker outfit previews | Halves the camera transition when changing clothes. |
 | Hide automatic paid greeting | Hides the automatic paid greeting and two starter offers. The shop stays available. |
+| Save export and import | Lets the companion app HM Sauvegarde export the game's account to a file and import it back, without root. |
 
 <!-- PATCHES_START -->
 > **[v1.0.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**9 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
