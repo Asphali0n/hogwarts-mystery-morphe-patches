@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` - **v1.2.0** (`main`) - **10 patches** across **1 app** - back to [README](README.md)
+> Generated from `patches-list.json` - **v1.3.0** (`main`) - **11 patches** across **1 app** - back to [README](README.md)
 
 ---
 
@@ -14,6 +14,7 @@
 | **Faster dialogue text** | Reveals dialogue text at 100 characters per second. Dialogue choices and manual advancement remain available. |
 | **Faster interaction fades** | Speeds up the brief pause and fade in the action-button completion animation.<br><sub>Options: Interaction fade speed</sub> |
 | **Faster lesson feedback** | Shortens the pauses after focus minigames and lesson banners while keeping earned grades and lesson progress. |
+| **Full health in duels** | Keeps your health at its maximum during duels and other turn-based fights. Your opponent still loses health normally. |
 | **Hide automatic paid greeting** | Hides the paid greeting and two verified automatic starter offers. The shop and manually opened offers remain available. |
 | **No energy consumption** | Keeps action costs without debiting energy. By default, each tap advances one point, even at an empty balance.<br><sub>Options: Interaction taps</sub> |
 | **Quicker outfit previews** | Shortens avatar preview camera transitions when changing clothing categories or slots. |

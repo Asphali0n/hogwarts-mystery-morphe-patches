@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "patches": [
     {
       "name": "Faster action feedback",
@@ -112,6 +112,37 @@
     {
       "name": "Faster lesson feedback",
       "description": "Shortens the pauses after focus minigames and lesson banners while keeping earned grades and lesson progress.",
+      "default": false,
+      "dependencies": [
+        "RawResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinyco.potter",
+          "name": "Harry Potter: Hogwarts Mystery",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#709CA0",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "7.4.2",
+              "versionCodes": {
+                "ARM64_V8A": 7040200,
+                "X86_64": 7040200
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": "Requires the original 7.4.2 APKM and an ARM64 or x86_64 device."
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Full health in duels",
+      "description": "Keeps your health at its maximum during duels and other turn-based fights. Your opponent still loses health normally.",
       "default": false,
       "dependencies": [
         "RawResourcePatch"

@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.2.0...v1.3.0) (2026-12-22)
+
+### ✨ New Features
+
+* Add full health in duels patch ([62b754c](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/commit/62b754c7b853c0c5f3a9fe5fbcbe492eeb287347))
+
 ## [1.2.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.1.0...v1.2.0) (2026-12-22)
 
 ### ✨ New Features
