@@ -21,6 +21,6 @@
 | **Quicker reward reveals** | Shortens three pauses in the reward reveal screen while keeping the original reward and collection flow. |
 | **Save export and import** | Lets the companion app HM Sauvegarde export the game's account to a file and import it back, without root. |
 | **Skip local quest waits** | Experimental. Finishes the local countdown for an already eligible quest through its normal expiry path. Objective cooldowns and event schedules still apply. |
-| **Star rewards multiplier** | Experimental. Multiplies the reward you choose after each star of an activity by a whole number from 1 to 1000, on the choice screen and when it is granted. Gems are not multiplied.<br><sub>Options: Multiplier</sub> |
+| **Star rewards multiplier** | Experimental. Multiplies the reward you choose after each star of an activity by a whole number from 1 to 1000, on the choice screen and when it is granted.<br><sub>Options: Multiplier</sub> |
 
 ---

@@ -9,7 +9,6 @@ extern H void copyRewardInfo(char *dst, const char *src);
 extern H void destroyRewardInfo(char *info);
 extern H long getAmount(const char *wallet, const void *type, int strict);
 extern H void setAmount(char *wallet, const void *type, long amount, int strict);
-extern H const void *GEMS_GOT;                                 // same std::string constant as Bpc::getGemsBalance()
 extern H char STAR_CALLBACK_VTABLE[];                          // callback given by ScenarioHudView::showActivityCompleteRewards
 
 // Last four bytes of the compiled code. The patch overwrites them with the multiplier chosen in Morphe.
@@ -18,9 +17,7 @@ __asm__(".section .text.z,\"ax\"\n.balign 4\n.globl MULTIPLIER\n.hidden MULTIPLI
 
 static void scale(char *info) {
     char *wallet = info + 0x60;
-    long gems = getAmount(wallet, GEMS_GOT, 1);
     multiplyRewardsUniform(info, MULTIPLIER);
-    if (gems) setAmount(wallet, GEMS_GOT, gems, 1);            // gems are the paid currency: left as they are
 }
 
 // Replaces the addRewardInfo call of InteractionActionState::afterCompleteScript for the chosen reward.

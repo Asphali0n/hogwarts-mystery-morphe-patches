@@ -369,7 +369,7 @@
     },
     {
       "name": "Star rewards multiplier",
-      "description": "Experimental. Multiplies the reward you choose after each star of an activity by a whole number from 1 to 1000, on the choice screen and when it is granted. Gems are not multiplied.",
+      "description": "Experimental. Multiplies the reward you choose after each star of an activity by a whole number from 1 to 1000, on the choice screen and when it is granted.",
       "default": false,
       "dependencies": [
         "RawResourcePatch"
