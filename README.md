@@ -4,7 +4,7 @@
 [![Build](https://img.shields.io/github/actions/workflow/status/Asphali0n/hogwarts-mystery-morphe-patches/release.yml?label=build)](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/actions/workflows/release.yml)
 [![License](https://img.shields.io/github/license/Asphali0n/hogwarts-mystery-morphe-patches)](LICENSE)
 
-Experimental quality-of-life patches for **Harry Potter: Hogwarts Mystery** (`com.tinyco.potter`), for use with Morphe. This is the only app supported.
+Experimental quality of life patches for **Harry Potter: Hogwarts Mystery** (`com.tinyco.potter`), for use with Morphe. This is the only app supported.
 
 ## Add this source to Morphe
 
