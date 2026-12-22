@@ -11,7 +11,7 @@ import java.io.File
 import java.io.RandomAccessFile
 import java.security.MessageDigest
 
-private const val PACKAGE_NAME = "com.tinyco.potter"
+internal const val PACKAGE_NAME = "com.tinyco.potter"
 private const val VERSION = "7.4.2"
 private const val VERSION_CODE = 7040200
 

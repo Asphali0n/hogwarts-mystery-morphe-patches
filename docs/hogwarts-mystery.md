@@ -211,6 +211,8 @@ python -m unittest discover -s scripts -p test_hogwarts_smoke.py -v
 
 The saved game lives on the server. The game finds a guest account with the `identifier` value of its default preferences (`com.tinyco.potter_preferences`), first derived from `ANDROID_ID`, which depends on the signing key. `files/last_save` in external storage is only a cache, kept when the server answers `local_save_ok`.
 
+The patch accepts any game version: it edits no game code and does not check `libpotter.so`. It only relies on the preferences and `last_save` names above, which are the same in 7.3.4 and 7.4.2.
+
 The patch adds one exported content provider, `com.tinyco.potter.savetransfer`. It accepts only the package `io.github.asphali0n.hmsave` signed with the pinned certificate. `export` returns the default preferences. `import` replaces them, deletes `last_save` and stops the game.
 
-Checks: the patch was applied to the original 7.4.2 APKM with Morphe CLI 2.8.0. Compared with the same build without it, the manifest gains only the provider and the libraries are identical. The provider logic was tested on a JVM with stand-in Android classes. It has not been run on a device, and the server's response to an imported account has not been checked.
+Checks: the patch was applied to the original 7.4.2 APKM with Morphe CLI 2.8.0. Compared with the same build without it, the manifest gains only the provider and the libraries are identical. The provider logic was tested on a JVM with stand-in Android classes. Export and import were then confirmed in the real 7.4.2 game by the repository owner.

@@ -1,5 +1,8 @@
 package app.template.patches.hogwartsmystery
 
+import app.morphe.patcher.patch.ApkFileType
+import app.morphe.patcher.patch.AppTarget
+import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import org.w3c.dom.Element
@@ -7,9 +10,16 @@ import org.w3c.dom.Element
 private const val PROVIDER = "io.github.asphali0n.extension.savetransfer.SaveTransferProvider"
 private const val AUTHORITY = "com.tinyco.potter.savetransfer"
 
-private val declareSaveTransferProvider = resourcePatch {
-    dependsOn(verifyHogwartsBuild)
+// Unlike the native patches, this one edits no game code: it does not depend on verifyHogwartsBuild.
+private val anyHogwartsVersion = Compatibility(
+    name = "Harry Potter: Hogwarts Mystery",
+    packageName = PACKAGE_NAME,
+    apkFileType = ApkFileType.APKM,
+    appIconColor = 0x709CA0,
+    targets = listOf(AppTarget(version = null)),
+)
 
+private val declareSaveTransferProvider = resourcePatch {
     execute {
         document("AndroidManifest.xml").use { document ->
             val application = document.getElementsByTagName("application").item(0) as Element
@@ -31,7 +41,7 @@ val hogwartsSaveTransfer = bytecodePatch(
     description = "Lets the companion app HM Sauvegarde export the game's account to a file and import it back, without root.",
     default = false,
 ) {
-    compatibleWith(hogwartsCompatibility)
-    dependsOn(verifyHogwartsBuild, declareSaveTransferProvider)
+    compatibleWith(anyHogwartsVersion)
+    dependsOn(declareSaveTransferProvider)
     extendWith("extensions/savetransfer.mpe")
 }
