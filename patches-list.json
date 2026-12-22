@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "patches": [
     {
       "name": "Faster action feedback",
@@ -282,7 +282,6 @@
       "description": "Lets the companion app HM Sauvegarde export the game's account to a file and import it back, without root.",
       "default": false,
       "dependencies": [
-        "RawResourcePatch",
         "ResourcePatch"
       ],
       "compatiblePackages": [
@@ -295,14 +294,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "7.4.2",
-              "versionCodes": {
-                "ARM64_V8A": 7040200,
-                "X86_64": 7040200
-              },
-              "isExperimental": true,
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
               "minSdk": null,
-              "description": "Requires the original 7.4.2 APKM and an ARM64 or x86_64 device."
+              "description": null
             }
           ]
         }

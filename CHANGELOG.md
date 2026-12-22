@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.1.0...v1.2.0) (2026-12-22)
+
+### ✨ New Features
+
+* Allow save export and import on any game version ([bccaeb1](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/commit/bccaeb11efff1247dd7933be7695280e92671777))
+
 ## [1.1.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.0.0...v1.1.0) (2026-12-22)
 
 ### ✨ New Features
