@@ -4,7 +4,7 @@ import app.morphe.patcher.patch.RawResourcePatchBuilder
 import app.morphe.patcher.patch.rawResourcePatch
 import app.morphe.patcher.patch.stringOption
 
-private fun hogwartsPatch(name: String, description: String, block: RawResourcePatchBuilder.() -> Unit) =
+internal fun hogwartsPatch(name: String, description: String, block: RawResourcePatchBuilder.() -> Unit) =
     rawResourcePatch(name = name, description = description, default = false) {
         compatibleWith(hogwartsCompatibility)
         dependsOn(verifyHogwartsBuild)
