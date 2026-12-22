@@ -36,6 +36,7 @@ All patches are opt-in.
 | Quicker reward reveals | Shortens three pauses in the reward reveal screen. |
 | Quicker outfit previews | Halves the camera transition when changing clothes. |
 | Hide automatic paid greeting | Hides the automatic paid greeting and two starter offers. The shop stays available. |
+| Full health in duels | Your health stays at its maximum in duels and turn-based fights. Damage numbers still appear. |
 | Save export and import | Lets the companion app HM Sauvegarde export the game's account to a file and import it back, without root. |
 
 <!-- PATCHES_START -->

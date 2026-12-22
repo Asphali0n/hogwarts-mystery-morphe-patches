@@ -207,6 +207,12 @@ Both signed APK variants passed 96 native dispatch, HUD, hold and scripted-progr
 python -m unittest discover -s scripts -p test_hogwarts_smoke.py -v
 ```
 
+## Full health in duels
+
+`CombatEncounterProgress` stores the player's health at `+0x158` and the opponent's at `+0x15c`. `clampHealthValues` and its inlined copies in the status-effect helper and `chooseCombatAbility` bound both after each change. The patch makes the player's bound always return the maximum and stops the health bar preview from dropping.
+
+The three routines were emulated with Unicorn on ARM64 and x86-64: 1,600 random cases each, before and after patching. The original matched the expected clamp, the patched player health always equalled the maximum, and the opponent's health was unchanged by the patch. It has not been run in the game.
+
 ## Save export and import
 
 The saved game lives on the server. The game finds a guest account with the `identifier` value of its default preferences (`com.tinyco.potter_preferences`), first derived from `ANDROID_ID`, which depends on the signing key. `files/last_save` in external storage is only a cache, kept when the server answers `local_save_ok`.

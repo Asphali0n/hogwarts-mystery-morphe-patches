@@ -212,3 +212,30 @@ val skipHogwartsLocalQuestWaits = hogwartsPatch(
         )
     }
 }
+
+@Suppress("unused")
+val fullHogwartsDuelHealth = hogwartsPatch(
+    name = "Full health in duels",
+    description = "Keeps your health at its maximum during duels and other turn-based fights. Your opponent still loses health normally.",
+) {
+    execute {
+        // After every hit, status effect and turn, CombatEncounterProgress clamps the player's health (+0x158) and
+        // the opponent's (+0x15c) between zero and their maximum. The first three edits make the player's side always
+        // yield the maximum. The last one keeps CombatEncounterView::updateQueuedHealth from previewing the loss.
+        editPotterLibraries(
+            arm64 = listOf(
+                PotterEdit(0x02724c40, "00cc211e", "1f2003d5"),
+                PotterEdit(0x02724e4c, "00cc221e", "1f2003d5"),
+                PotterEdit(0x02725104, "00cc221e", "1f2003d5"),
+                PotterEdit(0x02749528, "0028281e", "1f2003d5"),
+            ),
+            // The x86-64 clamps are vectorized: loading FLT_MAX as the player's health makes min() return the maximum.
+            x64 = listOf(
+                PotterEdit(0x0261c244, "f30f109758010000", "f30f1015303727ff"),
+                PotterEdit(0x0261c49c, "0f109758010000", "0f1015d93427ff"),
+                PotterEdit(0x0261c752, "410f108658010000", "0f1005233227ff90"),
+                PotterEdit(0x02643e2b, "f3410f1186040d0000", "660f1f840000000000"),
+            ),
+        )
+    }
+}
