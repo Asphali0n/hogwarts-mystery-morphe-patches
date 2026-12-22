@@ -1,11 +1,24 @@
 package app.template.patches.hogwartsmystery
 
+import app.morphe.patcher.patch.intOption
+
 @Suppress("unused")
-val tenfoldHogwartsStarRewards = hogwartsPatch(
-    name = "Star rewards x10",
-    description = "Experimental. Multiplies by ten the reward you choose after each star of an activity, on the choice screen and when it is granted. Gems are not multiplied.",
+val multiplyHogwartsStarRewards = hogwartsPatch(
+    name = "Star rewards multiplier",
+    description = "Experimental. Multiplies the reward you choose after each star of an activity by a whole number from 1 to 1000, on the choice screen and when it is granted. Gems are not multiplied.",
 ) {
+    val multiplier = intOption(
+        key = "multiplier",
+        default = 10,
+        title = "Multiplier",
+        description = "Whole number from 1 to 1000. With 10, 1 courage point becomes 10. 1 keeps the original rewards.",
+        required = true,
+    ) { it != null && it in 1..1000 }
+
     execute {
+        // The compiled code ends with its multiplier, a little-endian float.
+        val multiplierBytes = "%08x".format(Integer.reverseBytes(multiplier.value!!.toFloat().toRawBits()))
+
         // Two calls are redirected to code compiled from native/star_rewards.c:
         // - InteractionActionState::afterCompleteScript, where the chosen reward is appended to the granted Reward;
         // - ActivityRewardVC::onViewLoaded, where the three buttons read their amounts. Other screens sharing this
@@ -23,14 +36,15 @@ val tenfoldHogwartsStarRewards = hogwartsPatch(
                         "6d0d0054f9031f2afa031faae80a00d1dc008052e80300f909000014fae740a9a80a80b9f81f40b9" +
                         "f71340f95a0700913903180b5f0308eb6a0d0054a81640f900697a38a80e40f91ffc0071e81700f9" +
                         "80000054c00000351600a8520700001416009852f61fa87204000014e11f805234f50594f603002a" +
-                        "287f7f93e91740f9187f1a1bfae700a9",
+                        "287f7f93e91740f9187f1a1bfae700a9f90340f92801088b",
                     "fe4fbfa9f30300aa2456c797681240f900a10ed1fe4fc1a823000014fd0f1ef8fe4f01a9ffc30ed1" +
                         "2ad040f9e90300aaf30308aaca0000b4480140f98a1500904ac134911f010aebe0000054e80313aa" +
                         "e00309aaffc30e91fe4f41a9fd0742f89d2ac717e0030091e10309aa3c827597e00300910c000094" +
                         "e0030091e80313aa952ac797e0030091c4057397ffc30e91fe4f41a9fd0742f8c0035fd6e10314aa" +
-                        "dfffff17fe57bea9951b00d0f44f01a9f30300aaa1d646f90080019122008052bc13df970090241e" +
-                        "f40300aae00313aaa62fc797140100b460820191e20314aaa1d646f9f44f41a923008052fe57c2a8" +
-                        "3a10df17f44f41a9fe57c2a8c0035fd6",
+                        "dfffff17fe57bea9951b00d0f44f01a9f30300aaa1d646f90080019122008052bc13df9708000090" +
+                        "f40300aae00313aa00ad45bda52fc797140100b460820191e20314aaa1d646f9f44f41a923008052" +
+                        "fe57c2a83910df17f44f41a9fe57c2a8c0035fd6" +
+                        multiplierBytes,
                 ),
             ),
             x64 = listOf(
@@ -51,7 +65,7 @@ val tenfoldHogwartsStarRewards = hogwartsPatch(
                         "0300005b415ec3cc488b9540feffff4881ea58010000e989ffffffcc41574156534989ff488d5f60" +
                         "488b35d1b137004889dfba01000000e82cc070ff4989c6f30f1005310000004c89ffe839470cff4d" +
                         "85f6741c488b35a5b137004889df4c89f2b9010000005b415e415fe9f8b170ff5b415e415fc3cccc" +
-                        "00002041",
+                        multiplierBytes,
                 ),
             ),
         )

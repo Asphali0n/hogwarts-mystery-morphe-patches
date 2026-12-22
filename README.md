@@ -37,7 +37,7 @@ All patches are opt-in.
 | Quicker outfit previews | Halves the camera transition when changing clothes. |
 | Hide automatic paid greeting | Hides the automatic paid greeting and two starter offers. The shop stays available. |
 | Full health in duels | Your health stays at its maximum in duels and turn-based fights. Damage numbers still appear. |
-| Star rewards x10 | Multiplies by ten the reward chosen among three after each star of an activity. Gems are not multiplied. |
+| Star rewards multiplier | Multiplies the reward chosen among three after each star of an activity. Option: a whole number from 1 to 1000 (default 10). Gems are not multiplied. |
 | Save export and import | Lets the companion app HM Sauvegarde export the game's account to a file and import it back, without root. |
 
 <!-- PATCHES_START -->

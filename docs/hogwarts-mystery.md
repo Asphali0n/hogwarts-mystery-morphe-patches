@@ -213,15 +213,17 @@ python -m unittest discover -s scripts -p test_hogwarts_smoke.py -v
 
 The three routines were emulated with Unicorn on ARM64 and x86-64: 1,600 random cases each, before and after patching. The original matched the expected clamp, the patched player health always equalled the maximum, and the opponent's health was unchanged by the patch. It has not been run in the game.
 
-## Star rewards x10
+## Star rewards multiplier
 
-After each star, `ScenarioHudView::showActivityCompleteRewards` opens an `ActivityRewardVC` with three rewards. The chosen one is appended to the granted `Reward` in `InteractionActionState::afterCompleteScript`. The patch scales that appended copy with the game's own `RewardInfo::multiplyRewardsUniform(10)`, so the anti-tamper copies of each value stay consistent and the shared reward definition is never modified. The amounts on the three buttons are scaled the same way, on a temporary copy.
+After each star, `ScenarioHudView::showActivityCompleteRewards` opens an `ActivityRewardVC` with three rewards. The chosen one is appended to the granted `Reward` in `InteractionActionState::afterCompleteScript`. The patch scales that appended copy with the game's own `RewardInfo::multiplyRewardsUniform`, so the anti-tamper copies of each value stay consistent and the shared reward definition is never modified. The amounts on the three buttons are scaled the same way, on a temporary copy.
 
 Gems (`CURRENCY_PREMIUM`), the currency sold for real money, are put back to their original amount. The mailbox, creature, season and friendship screens that share the controller are left alone.
 
+The `multiplier` option accepts a whole number from 1 to 1000 (default 10) and is written as the last four bytes of the added code.
+
 The added code is `native/star_rewards.c`. It replaces the start of `duDebugDrawTileCachePolyMesh`, which has no reference in either library.
 
-The two modified call sites were emulated with Unicorn inside the complete library, on ARM64 and x86-64, with 360 random cases each before and after patching: attribute points, coins, experience and energy fields, gems, repeated grants, and a different or missing callback. All matched. It has not been run in the game, and the server's reaction to larger amounts is unknown.
+The two modified call sites were emulated with Unicorn inside the complete library, on ARM64 and x86-64, with 360 random cases each before patching and for each of the multipliers 1, 2, 7, 10, 333, 999 and 1000: attribute points, coins, experience and energy fields, gems, repeated grants, and a different or missing callback. All matched. It has not been run in the game, and the server's reaction to larger amounts is unknown.
 
 ## Save export and import
 
