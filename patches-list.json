@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "patches": [
     {
       "name": "Faster action feedback",
@@ -368,8 +368,8 @@
       "options": []
     },
     {
-      "name": "Star rewards x10",
-      "description": "Experimental. Multiplies by ten the reward you choose after each star of an activity, on the choice screen and when it is granted. Gems are not multiplied.",
+      "name": "Star rewards multiplier",
+      "description": "Experimental. Multiplies the reward you choose after each star of an activity by a whole number from 1 to 1000, on the choice screen and when it is granted. Gems are not multiplied.",
       "default": false,
       "dependencies": [
         "RawResourcePatch"
@@ -396,7 +396,17 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "multiplier",
+          "title": "Multiplier",
+          "description": "Whole number from 1 to 1000. With 10, 1 courage point becomes 10. 1 keeps the original rewards.",
+          "required": true,
+          "type": "kotlin.Int",
+          "default": 10,
+          "values": null
+        }
+      ]
     }
   ]
 }

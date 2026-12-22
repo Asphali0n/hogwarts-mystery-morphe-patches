@@ -1,3 +1,9 @@
+## [1.5.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.4.0...v1.5.0) (2026-12-22)
+
+### ✨ New Features
+
+* Choose the star rewards multiplier ([ffb4c5c](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/commit/ffb4c5c98465e9bdfde56362b60cdf9faf7d21f2))
+
 ## [1.4.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.3.0...v1.4.0) (2026-12-22)
 
 ### ✨ New Features
