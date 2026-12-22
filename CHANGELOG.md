@@ -1,3 +1,9 @@
+## [1.4.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.3.0...v1.4.0) (2026-12-22)
+
+### ✨ New Features
+
+* Add Star rewards x10 patch ([34e9cda](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/commit/34e9cdaddc7ef03c8c971bf5583911caa506d82a))
+
 ## [1.3.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.2.0...v1.3.0) (2026-12-22)
 
 ### ✨ New Features
