@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` - **v1.0.0** (`main`) - **9 patches** across **1 app** - back to [README](README.md)
+> Generated from `patches-list.json` - **v1.1.0** (`main`) - **10 patches** across **1 app** - back to [README](README.md)
 
 ---
 
@@ -18,6 +18,7 @@
 | **No energy consumption** | Keeps action costs without debiting energy. By default, each tap advances one point, even at an empty balance.<br><sub>Options: Interaction taps</sub> |
 | **Quicker outfit previews** | Shortens avatar preview camera transitions when changing clothing categories or slots. |
 | **Quicker reward reveals** | Shortens three pauses in the reward reveal screen while keeping the original reward and collection flow. |
+| **Save export and import** | Lets the companion app HM Sauvegarde export the game's account to a file and import it back, without root. |
 | **Skip local quest waits** | Experimental. Finishes the local countdown for an already eligible quest through its normal expiry path. Objective cooldowns and event schedules still apply. |
 
 ---
