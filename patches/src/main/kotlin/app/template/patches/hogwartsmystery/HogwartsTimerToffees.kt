@@ -1,11 +1,24 @@
 package app.template.patches.hogwartsmystery
 
+import app.morphe.patcher.patch.intOption
+
 @Suppress("unused")
 val unlimitedHogwartsTimerToffees = hogwartsPatch(
     name = "Unlimited timer toffees",
-    description = "Experimental. Regular, premium and add-time toffees are not used up. Opening a toffee screen gives one of each kind you have none of.",
+    description = "Experimental. Regular, premium and add-time toffees are not used up. Opening a toffee screen tops up each kind to a minimum you choose, from 0 to 100.",
 ) {
+    val minimum = intOption(
+        key = "minimum",
+        default = 1,
+        title = "Minimum stock",
+        description = "Whole number from 0 to 100. Opening a toffee screen tops up each kind of toffee to this number. 0 gives none.",
+        required = true,
+    ) { it != null && it in 0..100 }
+
     execute {
+        // The compiled code ends with the minimum, a little-endian integer.
+        val minimumBytes = "%08x".format(Integer.reverseBytes(minimum.value!!))
+
         // Four calls are redirected to code compiled from native/timer_toffees.c:
         // - HPPlayer::removeInventory, where every purchase paid with items takes them from the inventory;
         // - onViewLoaded of TimerSkipVC, CreatureExpeditionTimerSkipVC and TimerToffeeAddTimeVC, before they read the stock.
@@ -14,8 +27,8 @@ val unlimitedHogwartsTimerToffees = hogwartsPatch(
             arm64 = listOf(
                 PotterEdit(0x031e5858, "5e535894", "f4995394"),
                 PotterEdit(0x03b163dc, "65b13294", "59d72e94"),
-                PotterEdit(0x02832f90, "208e7e94", "a1647a94"),
-                PotterEdit(0x03b22bac, "2d963294", "a0a52e94"),
+                PotterEdit(0x02832f90, "208e7e94", "a5647a94"),
+                PotterEdit(0x03b22bac, "2d963294", "a4a52e94"),
                 PotterEdit(
                     0x046cc028,
                     "802000b4ff4302d1e923026dfd7b03a9fc6f04a9fa6705a9f85f06a9f65707a9f44f08a9fdc30091" +
@@ -32,7 +45,7 @@ val unlimitedHogwartsTimerToffees = hogwartsPatch(
                         "0001271e03000014171080521700b072010b402de00313aa680240f9e103172a0828211e4138291e" +
                         "020b40bd081940f90041201e00013fd6008b402de00313aa680240f9e103172a2129201e0041201e" +
                         "081940f900013fd6008b402de00313aa680240f9e103172a2129201e0041201e081940f900013fd6" +
-                        "c08a402d",
+                        "c08a402de00313aa680240f9e103172a2129201e0041201e",
                     "ffc301d1a91b0090f85f04a9f70300aa291d42f9f65705a9f50302aaf44f06a9f303042af40303aa" +
                         "f60301aaf80308aae8031faae12700a92d008052e9030091ea430091eb830091fe1b00f92f7968f8" +
                         "ec030d2aee0140398e000037cefd41d3ef05009102000014eebd40a9ed031f2a4e7928f86f7928f8" +
@@ -41,20 +54,21 @@ val unlimitedHogwartsTimerToffees = hogwartsPatch(
                         "7f0108ebe3000054e00317aae10316aae20315aa82aade971f0014eb94b29f9ae80318aae00317aa" +
                         "e10316aae20315aae30314aae403132af44f46a9fe1b40f9f65745a9f85f44a9ffc30191c99ede17" +
                         "fe0f1ef8f44f01a9f30301aaf40300aa06000094e00314aae10313aaf44f41a9fe0742f8a540d317" +
-                        "ff4301d11f2003d520070010fe5f02a9f65703a9f44f04a9a53dac97e00300b4a81b00b0a91b00b0" +
-                        "0a1c00d0ab1b0090080d43f9291543f94a9144f9741d42f9f30300aaf6031faaf7230091e8a700a9" +
-                        "ea0f00f9f56a76f8e00313aae10314aae20315aa50aade971f0000f10c01005400e4002fe00313aa" +
-                        "e10314aae20315aa23008052e4031f2a5b9cac97d6220091df6200f101feff54f44f44a9f65743a9" +
-                        "fe5f42a9ff430191c0035fd6fe4fbfa9f30300aad3ffff97e00313aafe4fc1a8397c8517fe0f1ef8" +
-                        "f44f01a9f30301aaf40300aacbffff97e00314aae10313aaf44f41a9fe0742f87866ac17746f6666" +
-                        "65657300",
+                        "ff8301d11f2003d5a0070010fe6702a9f85f03a9f65704a9f44f05a9a43dac97200400b4a81b00b0" +
+                        "a91b00b00a1c00d0ab1b0090080d43f9291543f94a9144f9741d42f9f30300aaf6031faa17000090" +
+                        "f8230091e8a700a9ea0f00f9f96e82b9156b76f8e00313aae10314aae20315aa4daade97230300cb" +
+                        "7f0400f1eb00005400e4002fe00313aae10314aae20315aae4031f2a589cac97d6220091df6200f1" +
+                        "e1fdff54f44f45a9f65744a9f85f43a9fe6742a9ff830191c0035fd6fe4fbfa9f30300aacfffff97" +
+                        "e00313aafe4fc1a8357c8517fe0f1ef8f44f01a9f30301aaf40300aac7ffff97e00314aae10313aa" +
+                        "f44f41a9fe0742f87466ac17746f666665657300" +
+                        minimumBytes,
                 ),
             ),
             x64 = listOf(
                 PotterEdit(0x031949b1, "e88a9e7901", "e8fa2e6601"),
                 PotterEdit(0x03b6911b, "e830dbd800", "e87ce8c800"),
-                PotterEdit(0x0274267b, "e820841c02", "e8ce530b02"),
-                PotterEdit(0x03b77cc1, "e86a4ad800", "e89afdc700"),
+                PotterEdit(0x0274267b, "e820841c02", "e8d7530b02"),
+                PotterEdit(0x03b77cc1, "e86a4ad800", "e8a3fdc700"),
                 PotterEdit(
                     0x047f78b0,
                     "554889e54157415641554154534883ec6848897db04885ff0f84650400004889f7488975a0e8c676" +
@@ -68,19 +82,22 @@ val unlimitedHogwartsTimerToffees = hogwartsPatch(
                         "48ffc04989c74c89f84d39cf74b2410fb74c401039cf75e84c8d78014d39cf4489fab90000000048" +
                         "0f45ca837dcc0677d5488b5e18410fb74440044c8d2440410fb74448044c8d2c40488d0d18643bfd" +
                         "488b8570ffffff486304814801c8ffe04c897dc041bf80000080f30f1005028009fdeb124c897dc0" +
-                        "41bf80008080f30f10053a8309fdf3420f5804a3f3420f104ca304f3420f1054a308f30f",
+                        "41bf80008080f30f10053a8309fdf3420f5804a3f3420f104ca304f3420f1054a308f30f5c4dd44c" +
+                        "8b75b0498b064c89",
                     "554157415641554154534883ec384489cb4d89c74989cc4989d54889f54989fe488b0581cf370048" +
                         "8914244889442408b00131c9488b14cc0fb63240f6c6017507d1ee48ffc2eb08488b7208488b5210" +
                         "488974cc10488954cc20b901000000a801b80000000075cc488b442410483b442418754e4885c074" +
                         "32488b4c2420488b542428408a31403a327537bf010000004889fe4839f8740e448a0431488d7e01" +
                         "443a043274ea4839c672174889ef4c89ee4c89e2e8d7f96eff31c94c39f84c0f4df94c89f74889ee" +
                         "4c89ea4c89e14d89f84189d9e8a7c96eff4c89f04883c4385b415c415d415e415f5dc3cc41565350" +
-                        "4889f34989fee8120000004c89f74889de4883c4085b415ee9e3f83fff415741564154534883ec18" +
-                        "488d3db5000000e8fc1999fe4885c074694889c3488b0555e0370048890424488b055ae037004889" +
-                        "442408488b054eb3380048894424104c8b3552ce37004531e44e8b3ce44889df4c89f64c89fae825" +
-                        "f96eff4885c07f19b9010000000f57c04889df4c89f64c89fa4531c0e857d09afe49ffc44983fc03" +
-                        "75c74883c4185b415c415e415fc3534889fbe866ffffff4889df5be9102cf4fd415653504889f349" +
-                        "89fee84effffff4c89f74889de4883c4085b415ee9ffd299fecccccc746f666665657300",
+                        "4889f34989fee8120000004c89f74889de4883c4085b415ee9e3f83fff4157415641554154534883" +
+                        "ec20488d3dbb000000e8fa1999fe4885c0746e4889c3488b0553e0370048890424488b0558e03700" +
+                        "4889442408488b054cb3380048894424104c8b3550ce37004531ed4c633d820000004e8b24ec4889" +
+                        "df4c89f64c89e2e81cf96eff4929c77e170f57c04889df4c89f64c89e24c89f94531c0e850d09afe" +
+                        "49ffc54983fd0375c24883c4205b415c415d415e415fc3534889fbe85dffffff4889df5be9072cf4" +
+                        "fd415653504889f34989fee845ffffff4c89f74889de4883c4085b415ee9f6d299fecccc746f6666" +
+                        "65657300" +
+                        minimumBytes,
                 ),
             ),
         )

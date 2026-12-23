@@ -38,7 +38,7 @@ All patches are opt-in.
 | Hide automatic paid greeting | Hides the automatic paid greeting and two starter offers. The shop stays available. |
 | Full health in duels | Your health stays at its maximum in duels and turn-based fights. Damage numbers still appear. |
 | Star rewards multiplier | Multiplies the reward chosen among three after each star of an activity. Option: a whole number from 1 to 1000 (default 10). |
-| Unlimited timer toffees | Regular, premium and add-time toffees are not used up. Opening a toffee screen gives one of each kind you have none of. |
+| Unlimited timer toffees | Regular, premium and add-time toffees are not used up. Opening a toffee screen tops up each kind to a minimum. Option: a whole number from 0 to 100 (default 1). |
 | Save export and import | Lets the companion app HM Sauvegarde export the game's account to a file and import it back, without root. |
 
 <!-- PATCHES_START -->

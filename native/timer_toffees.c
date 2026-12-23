@@ -1,4 +1,4 @@
-// Timer toffees that are never used up, and one of each given when a toffee screen opens without any.
+// Timer toffees that are never used up, topped up to a minimum when a toffee screen opens.
 // Replaces duDebugDrawNavMeshPortals, an unused debug routine.
 typedef struct { _Alignas(8) char b[0x58]; } InventoryResult;   // Bpc::inventoryResult_t, returned through a hidden pointer
 typedef unsigned char Str[24];                                  // libc++ std::string
@@ -12,6 +12,10 @@ extern H void updateTutorialProgress(const Str *a, const Str *b);
 extern H const void *getRegularSkipPrice(const void *expedition);
 extern H const Str *const TYPE;                                 // HPPlayer::INV_TYPE_BOOSTER_TIMERTOFFEE
 extern H const Str *const BASIC, *const PREMIUM, *const ADD;    // TimerSkipVC::BASIC_TIME_SKIP, PREMIUM_TIME_SKIP, HPConstants::booster_timerAdd
+
+// Last four bytes of the compiled code. The patch overwrites them with the minimum chosen in Morphe.
+extern H const volatile int MINIMUM;
+__asm__(".section .text.z,\"ax\"\n.balign 4\n.globl MINIMUM\n.hidden MINIMUM\nMINIMUM: .long 0x55aa55aa\n.text\n");
 
 static int same(const Str *a, const Str *b) {
     const unsigned char *s[2]; unsigned long n[2]; const Str *v[2] = {a, b};
@@ -35,8 +39,10 @@ static __attribute__((noinline)) void give(void) {
     void *player = getLocalPlayer("toffees");
     if (!player) return;
     const Str *ids[3] = {BASIC, PREMIUM, ADD};
-    for (int i = 0; i < 3; i++)
-        if (inventoryCount(player, TYPE, ids[i]) <= 0) addInventory(player, TYPE, ids[i], 1, 0, 0.0f);
+    for (int i = 0; i < 3; i++) {
+        long missing = MINIMUM - inventoryCount(player, TYPE, ids[i]);
+        if (missing > 0) addInventory(player, TYPE, ids[i], missing, 0, 0.0f);
+    }
 }
 
 // Each one replaces a call made while a toffee screen loads, before the screen reads the stock.

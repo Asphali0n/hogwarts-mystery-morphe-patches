@@ -229,11 +229,11 @@ The three toffees share one inventory type, `HPPlayer::INV_TYPE_BOOSTER_TIMERTOF
 
 `HPPlayer::spend` takes items through `HPPlayer::removeInventory`. For that type, and only when the player owns enough, the patch asks `Player::removeInventory` for zero items: the game gets its normal success result and the stock does not move. Other items are removed as before.
 
-`TimerSkipVC`, `CreatureExpeditionTimerSkipVC` and `TimerToffeeAddTimeVC` first add one of each toffee whose stock is zero, with the game's own `HPPlayer::addInventory`, marked as not bought. With one regular toffee, long waits are skipped a few hours at a time by using it repeatedly.
+`TimerSkipVC`, `CreatureExpeditionTimerSkipVC` and `TimerToffeeAddTimeVC` first top up each toffee to the `minimum` option, with the game's own `HPPlayer::addInventory`, marked as not bought. The option accepts a whole number from 0 to 100 (default 1; 0 adds none) and is written as the last four bytes of the added code. A larger stock is never reduced. The skip screen limits the number used at once to the number owned.
 
 The added code is `native/timer_toffees.c`. It replaces the start of `duDebugDrawNavMeshPortals`, which has no reference in either library.
 
-The four modified call sites were emulated with Unicorn inside the complete library, on ARM64 and x86-64: 240 cases each before patching and 400 after, covering repeated use, other item types, and every screen with empty and non-empty stocks. All matched. It has not been run in the game, and the server's reaction is unknown.
+The four modified call sites were emulated with Unicorn inside the complete library, on ARM64 and x86-64: 240 cases each before patching and 400 for each of the minimums 0, 1, 2, 10, 99 and 100, covering repeated use, other item types, and every screen with empty and non-empty stocks. All matched. It has not been run in the game, and the server's reaction is unknown.
 
 ## Save export and import
 
