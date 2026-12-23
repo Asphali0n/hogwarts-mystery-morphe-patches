@@ -44,7 +44,7 @@ The experimental QoL patches target Hogwarts Mystery 7.4.2 (7040200) on ARM64 an
 
 ### Not verified
 
-- The repository owner plays 7.4.2 with all patches enabled, but the patches have not been tested one by one in the game.
+- The repository owner plays 7.4.2 with the 12 patches of v1.6.0 enabled, but the patches have not been tested one by one in the game.
 - The two starter campaign IDs come from the server. They may no longer be served in 7.4.2.
 - The Gradle build was not run in the porting environment, because the Morphe plugin repositories were unreachable. The Kotlin changes only replace offsets and hex literals in the existing structure.
 
@@ -222,6 +222,18 @@ The `multiplier` option accepts a whole number from 1 to 1000 (default 10) and i
 The added code is `native/star_rewards.c`. It replaces the start of `duDebugDrawTileCachePolyMesh`, which has no reference in either library. `native/compiler_star_rewards.py` recompiles it and updates the patch.
 
 The v1.5.0 code, which kept gems at their original amount, was emulated with Unicorn inside the complete library, on ARM64 and x86-64: 360 random cases each before patching and for each of the multipliers 1, 2, 7, 10, 333, 999 and 1000. All matched. The code was recompiled for v1.6.0 and these emulations were not repeated. The repository owner reports that v1.6.0 works. The server's long-term reaction to larger amounts is unknown.
+
+## Unlimited timer toffees
+
+The three toffees share one inventory type, `HPPlayer::INV_TYPE_BOOSTER_TIMERTOFFEE`: `TimerSkipVC::BASIC_TIME_SKIP`, `TimerSkipVC::PREMIUM_TIME_SKIP` and `HPConstants::booster_timerAdd`, which extends a timed quest.
+
+`HPPlayer::spend` takes items through `HPPlayer::removeInventory`. For that type, and only when the player owns enough, the patch asks `Player::removeInventory` for zero items: the game gets its normal success result and the stock does not move. Other items are removed as before.
+
+`TimerSkipVC`, `CreatureExpeditionTimerSkipVC` and `TimerToffeeAddTimeVC` first add one of each toffee whose stock is zero, with the game's own `HPPlayer::addInventory`, marked as not bought. With one regular toffee, long waits are skipped a few hours at a time by using it repeatedly.
+
+The added code is `native/timer_toffees.c`. It replaces the start of `duDebugDrawNavMeshPortals`, which has no reference in either library.
+
+The four modified call sites were emulated with Unicorn inside the complete library, on ARM64 and x86-64: 240 cases each before patching and 400 after, covering repeated use, other item types, and every screen with empty and non-empty stocks. All matched. It has not been run in the game, and the server's reaction is unknown.
 
 ## Save export and import
 
