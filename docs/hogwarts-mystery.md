@@ -44,7 +44,7 @@ The experimental QoL patches target Hogwarts Mystery 7.4.2 (7040200) on ARM64 an
 
 ### Not verified
 
-- The port has not been run in the game on a device or an emulator.
+- The repository owner plays 7.4.2 with all patches enabled, but the patches have not been tested one by one in the game.
 - The two starter campaign IDs come from the server. They may no longer be served in 7.4.2.
 - The Gradle build was not run in the porting environment, because the Morphe plugin repositories were unreachable. The Kotlin changes only replace offsets and hex literals in the existing structure.
 
@@ -211,7 +211,7 @@ python -m unittest discover -s scripts -p test_hogwarts_smoke.py -v
 
 `CombatEncounterProgress` stores the player's health at `+0x158` and the opponent's at `+0x15c`. `clampHealthValues` and its inlined copies in the status-effect helper and `chooseCombatAbility` bound both after each change. The patch makes the player's bound always return the maximum and stops the health bar preview from dropping.
 
-The three routines were emulated with Unicorn on ARM64 and x86-64: 1,600 random cases each, before and after patching. The original matched the expected clamp, the patched player health always equalled the maximum, and the opponent's health was unchanged by the patch. It has not been run in the game.
+The three routines were emulated with Unicorn on ARM64 and x86-64: 1,600 random cases each, before and after patching. The original matched the expected clamp, the patched player health always equalled the maximum, and the opponent's health was unchanged by the patch. The repository owner plays with this patch enabled on 7.4.2.
 
 ## Star rewards multiplier
 

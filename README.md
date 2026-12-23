@@ -50,7 +50,7 @@ All patches are opt-in.
 
 ## Status and warnings
 
-- **These patches have not been tested in the game for 7.4.2.** They were ported from the 7.3.4 patches, which the original author tested on an emulator. The port was checked statically and in emulation: see [docs/hogwarts-mystery.md](docs/hogwarts-mystery.md), section "7.4.2 port".
+- **In-game use on 7.4.2:** the repository owner plays with all 12 patches enabled. This is regular use on one setup, not a separate test of each patch. Most patches were ported from the 7.3.4 patches, which the original author tested on an emulator. The port was checked statically and in emulation: see [docs/hogwarts-mystery.md](docs/hogwarts-mystery.md), section "7.4.2 port".
 - **Your save:** the patched app has a different signature, so the official app must be uninstalled first. Link your save to a Google or Facebook account beforehand. Test on a disposable device or emulator first.
 - **Your account:** modifying the game client most likely breaks Jam City's terms of service and may lead to sanctions. Use at your own risk.
 - The two hidden starter offers are identified by campaign IDs that come from the server. They may no longer be served.
