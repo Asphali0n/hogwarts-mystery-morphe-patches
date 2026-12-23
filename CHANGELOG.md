@@ -1,3 +1,9 @@
+## [1.8.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.7.0...v1.8.0) (2026-12-23)
+
+### ✨ New Features
+
+* Choose the minimum stock of timer toffees ([d68cd1d](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/commit/d68cd1df27162107e85ebda86d19644971032b07))
+
 ## [1.7.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.6.0...v1.7.0) (2026-12-23)
 
 ### ✨ New Features

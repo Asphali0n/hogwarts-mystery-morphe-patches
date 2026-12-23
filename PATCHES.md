@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` - **v1.7.0** (`main`) - **13 patches** across **1 app** - back to [README](README.md)
+> Generated from `patches-list.json` - **v1.8.0** (`main`) - **13 patches** across **1 app** - back to [README](README.md)
 
 ---
 
@@ -22,6 +22,6 @@
 | **Save export and import** | Lets the companion app HM Sauvegarde export the game's account to a file and import it back, without root. |
 | **Skip local quest waits** | Experimental. Finishes the local countdown for an already eligible quest through its normal expiry path. Objective cooldowns and event schedules still apply. |
 | **Star rewards multiplier** | Experimental. Multiplies the reward you choose after each star of an activity by a whole number from 1 to 1000, on the choice screen and when it is granted.<br><sub>Options: Multiplier</sub> |
-| **Unlimited timer toffees** | Experimental. Regular, premium and add-time toffees are not used up. Opening a toffee screen gives one of each kind you have none of. |
+| **Unlimited timer toffees** | Experimental. Regular, premium and add-time toffees are not used up. Opening a toffee screen tops up each kind to a minimum you choose, from 0 to 100.<br><sub>Options: Minimum stock</sub> |
 
 ---
