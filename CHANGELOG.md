@@ -1,3 +1,9 @@
+## [1.7.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.6.0...v1.7.0) (2026-12-23)
+
+### ✨ New Features
+
+* Add Unlimited timer toffees patch ([244e88b](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/commit/244e88bd6eba22a94755c34098f29856db8aa0bf))
+
 ## [1.6.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.5.0...v1.6.0) (2026-12-22)
 
 ### ✨ New Features
