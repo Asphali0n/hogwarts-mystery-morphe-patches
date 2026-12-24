@@ -50,5 +50,5 @@ ENTRY const Grade *finalGrade(char *tracing) {
     return getFinalGrade(tracing);
 }
 #ifdef __x86_64__
-__asm__(".section .text.z,\"ax\"\n.balign 4\n.globl SECONDS\nSECONDS: .float 8.0\n.globl STROKE\nSTROKE: .float 12.0\n.text\n");
+__asm__(".section .text.z,\"ax\"\n.balign 4\n.globl SECONDS\nSECONDS: .float 8.0\n.text\n");
 #endif

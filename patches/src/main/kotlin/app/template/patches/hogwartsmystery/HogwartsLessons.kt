@@ -18,7 +18,7 @@ val easierHogwartsLessonMinigames = hogwartsPatch(
         key = "easyCircle",
         default = true,
         title = "Slow circle, wide target",
-        description = "The Focus circle is about 4.5 times slower and its target much wider. Tap while the ring is green.",
+        description = "The Focus circle is about 4.5 times slower. Its target is a wide green band: tap while the moving line is inside it.",
         required = true,
     )
     val wideGreenZone by booleanOption(
@@ -87,8 +87,9 @@ private val gradedSpellSkip = PotterEdits(
     ),
 )
 
-// FocusVC: each half of the circle's movement takes 8 s instead of 1.75 s, its line is thicker, and the radius is graded
-// by code that accepts a wider range.
+// FocusVC: each half of the circle's movement takes 8 s instead of 1.75 s, the radius is graded by code that
+// accepts a wider range, and that range is drawn as a green band (native/circle_target.c, placed after the code of
+// native/easy_games.c).
 private val slowWideCircle = PotterEdits(
     arm64 = listOf(
         PotterEdit(0x02c5709c, "b9196e94", "a9d76994"),
@@ -98,7 +99,26 @@ private val slowWideCircle = PotterEdits(
         PotterEdit(0x02c5776c, "05186e94", "f5d56994"),
         PotterEdit(0x02c56b78, "00902f1e", "0010241e"),
         PotterEdit(0x02c56c20, "00902f1e", "0010241e"),
-        PotterEdit(0x02c56aa4, "0190221e", "0110251e"),
+        PotterEdit(0x02c56ab8, "f2e06d94", "7e156a94"),
+        PotterEdit(
+            0x046dc0b0,
+            "0a10a012091040f9eb0308aa4201271e0a10b0124101271eea0309aa434540bc2020231e214c231e" +
+                "4020231e42cc231e6b0500f141ffff544338211e02102e1eea4d82526a50a7724501271e4418231e" +
+                "6020251e83cc221e1f21007162000054ea031faa180000142404044e0a6d7d922b410091ec030aaa" +
+                "65997fad8c2100f1a5d4a44ec6d4a44ea590834fc690834fa7e4a06ed0e4a06eb1e8a04e051ca76e" +
+                "c7e8a04e061cb06ea51c714ec61c674e65993fad6b81009101feff545f0108ebc001005404e4002f" +
+                "29090a8b0a010acb250140bda538211e6508251ea020221e46cc251ea820201e854c261e4a0500f1" +
+                "254500bce1feff540a10a012091440f9eb0308aa4201271e0a10b0124101271eea0309aa434540bc" +
+                "2020231e214c231e4020231e42cc231e6b0500f141ffff544338211e02102e1eea4d8252",
+            "fd7bbda9e80301a9e11300f9e007052de10300aae00313aa0a000094e007452de11340f9e80341a9" +
+                "fd7bc3a869cb0314e80300aae00301aae10302aa65cb0314ff8300d1fe4f01a909d440f9131840f9" +
+                "ff0700f9690600b4530600b428a541a91f0109ebe0050054ea031faa0b0140f9aa0000b4608940bd" +
+                "418940bd0020211e4d000054ea030baa082100911f0109ebe1feff546a0400b44101432d03102c1e" +
+                "0849a8521f2003d522040010e02300910228211e0820201e4208231e40cc211e0101271edbffff97" +
+                "e10740f9a10200b4680240f9e00313aa08e540f900013fd66c8be297e00740f9e007002de1030091" +
+                "080040f9084940f900013fd6e00740f901108052080040f9081142f900013fd6e00740f9080040f9" +
+                "080140f900013fd6fe4f41a9ff830091c0035fd60000803e6666663f3333b33e0000803f",
+        ),
     ),
     x64 = listOf(
         PotterEdit(0x02bb4d6b, "e870ccd501", "e8b03bc401"),
@@ -107,7 +127,28 @@ private val slowWideCircle = PotterEdits(
         PotterEdit(0x02bb5430, "e8abc5d501", "e8eb34c401"),
         PotterEdit(0x02bb4828, "f30f100550afcdfe", "f30f10053042c401"),
         PotterEdit(0x02bb48cb, "f30f1005adaecdfe", "f30f10058d41c401"),
-        PotterEdit(0x02bb4750, "f30f100d80b3cdfe", "f30f100d0c43c401"),
+        PotterEdit(0x02bb475b, "e8b0e9d401", "e82068c501"),
+        PotterEdit(
+            0x0480af80,
+            "0f1034b10f107cb1100f5cf10f5cf90f59f30f59fb440f28c5440f5dc6440f28cd440f5dcf0fc2f4" +
+                "05410f54f00fc2fc05410f54f90f1134b10f117cb1104883c6084839f275b94839c2743df30f100d" +
+                "8c4608fd0f57db660f1f840000000000f30f102491f30f5ce0f30f59e20f28e9f30f5decf30fc2e3" +
+                "010f55e5f30f11249148ffc24839d075d7488b4f2089c283e20383f8047314f30f100d0d4a08fdf3" +
+                "0f1005554908fd31f6eb654189c04181e0fcffff7ff30f100def4908fdf30f1005374908fd31f666" +
+                "0f1f840000000000f30f1014b1f30f105cb104f30f5dc2f30f5fcaf30f5dc3f30f5fcbf30f1054b1" +
+                "08f30f5dc2f30f5fcaf30f1054b10cf30f5dc2f30f5fca4883c6044939f075c04885d27421488d34" +
+                "b14531c00f1f4000f3420f101486f30f5dc2f30f5fca49ffc04c39c275eaf30f5cc8f30f10159e45" +
+                "08fd0f2e0d8b4c08fd7604f30f5ed183f808730431d2eb7489c281e2f8ffff7f",
+            "5756524883ec10f30f110424f30f114c24044889dfe81a000000f30f100424f30f104c24044883c4" +
+                "105a5e5fe95f810f00cccccc4156534883ec18488b5f30488b8fa801000048c74424080000000048" +
+                "85c90f84dc0000004885db0f84d3000000488b4118488b49204839c80f84c200000031d2488b3848" +
+                "85d27411f30f1087880000000f2e828800000076034889fa4883c0084839c875db4885d20f849200" +
+                "0000f30f104a18f30f10521c0f57c0f30fc2c201f30f58d1f30f5915800000000f28d80f55d90f54" +
+                "c20f56c3488d157d0000004c8d742408f30f100d5c0000004c89f7e8a8800f00498b364885f67444" +
+                "488b034889dfff90c8010000e89f187fff488d7424100f1306488b7c2408488b07ff909000000048" +
+                "8b7c2408488b07be80000000ff9020040000488b7c2408488b07ff104883c4185b415ec300004842" +
+                "0000003fcccccccccccccccccccccccc0000803e6666663f3333b33e0000803f",
+        ),
     ),
 )
 
@@ -144,7 +185,7 @@ private val lessonCode = PotterEdits(
                 "c1e106034da80fb7c969c981800000c1e9178d1452c1e2060355ac0fb7d269d2818000008d3476c1" +
                 "e6060375b00fb7f669f6818000008d0440c1e0060345b40fb7c0c1ea0f81e200ff0100c1ee0781e6" +
                 "0000ff014469f8020101004181e7000000ff0f57c0f30f2ac34109cff30f5945d4488b4588f30f58" +
-                "4014f30f1145d041",
+                "4014f30f",
             "4885ff0f84e7a0fefe488b4f18488b57204839d10f84d6a0fefe31c0488b314885c07411f30f108e" +
                 "880000000f2e888800000076034889f04883c1084839d175db4885c00f84a6a0fefef30f105018f3" +
                 "0f10581c0f57c9f30fc2cb01f30f58daf30f591dd40000000f28e10f55e20f54cb0f56ccf30f1015" +
@@ -153,7 +194,7 @@ private val lessonCode = PotterEdits(
                 "0c00000f866f4a37fe488b87e80b00004885c07448488b4818488b50204839d1743b31c0488b3148" +
                 "85c07411f30f1086880000000f2e808800000076034889f04883c1084839d175dbc787080c000000" +
                 "0000004885c00f841c4a37fec3c787080c000000000000e90c4a37fe0000c8c10000c8410000003f" +
-                "0000004100004041",
+                "00000041",
         ),
     ),
 )
