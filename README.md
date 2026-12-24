@@ -43,11 +43,11 @@ All patches are opt-in.
 | Save export and import | Lets the companion app HM Sauvegarde export the game's account to a file and import it back, without root. |
 
 <!-- PATCHES_START -->
-> **[v1.8.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/releases/tag/v1.8.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**13 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.9.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/releases/tag/v1.9.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**14 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Harry Potter: Hogwarts Mystery**](PATCHES.md#harry-potter-hogwarts-mystery-comtinycopotter) | 13 | `experimental 7.4.2` | [`com.tinyco.potter`](https://play.google.com/store/apps/details?id=com.tinyco.potter) |
+| 1 | [**Harry Potter: Hogwarts Mystery**](PATCHES.md#harry-potter-hogwarts-mystery-comtinycopotter) | 14 | `experimental 7.4.2` | [`com.tinyco.potter`](https://play.google.com/store/apps/details?id=com.tinyco.potter) |
 <!-- PATCHES_END -->
 
 ## Status and warnings

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "patches": [
     {
       "name": "Faster action feedback",
@@ -203,6 +203,49 @@
       "options": []
     },
     {
+      "name": "Maximum energy",
+      "description": "Experimental. Sets the maximum energy to a number you choose, from 1 with no upper limit. Energy already owned above it is kept.",
+      "default": false,
+      "dependencies": [
+        "RawResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinyco.potter",
+          "name": "Harry Potter: Hogwarts Mystery",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#709CA0",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "7.4.2",
+              "versionCodes": {
+                "ARM64_V8A": 7040200,
+                "X86_64": 7040200
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": "Requires the original 7.4.2 APKM and an ARM64 or x86_64 device."
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "maximum",
+          "title": "Maximum energy",
+          "description": "Whole number from 1. \"No limit\" is 2147483647, the largest number this option can hold.",
+          "required": true,
+          "type": "kotlin.Int",
+          "default": 100,
+          "values": {
+            "No limit": 2147483647
+          }
+        }
+      ]
+    },
+    {
       "name": "No energy consumption",
       "description": "Keeps action costs without debiting energy. By default, each tap advances one point, even at an empty balance.",
       "default": false,
@@ -369,7 +412,7 @@
     },
     {
       "name": "Star rewards multiplier",
-      "description": "Experimental. Multiplies the reward you choose after each star of an activity by a whole number from 1 to 1000, on the choice screen and when it is granted.",
+      "description": "Experimental. Multiplies the reward you choose after each star of an activity by a whole number you choose, on the choice screen and when it is granted.",
       "default": false,
       "dependencies": [
         "RawResourcePatch"
@@ -400,7 +443,7 @@
         {
           "key": "multiplier",
           "title": "Multiplier",
-          "description": "Whole number from 1 to 1000. With 10, 1 courage point becomes 10. 1 keeps the original rewards.",
+          "description": "Whole number from 1, with no upper limit. With 10, 1 courage point becomes 10. 1 keeps the original rewards.",
           "required": true,
           "type": "kotlin.Int",
           "default": 10,
@@ -410,7 +453,7 @@
     },
     {
       "name": "Unlimited timer toffees",
-      "description": "Experimental. Regular, premium and add-time toffees are not used up. Opening a toffee screen tops up each kind to a minimum you choose, from 0 to 100.",
+      "description": "Experimental. Regular, premium and add-time toffees are not used up. Opening a toffee screen tops up each kind to a minimum you choose.",
       "default": false,
       "dependencies": [
         "RawResourcePatch"
@@ -441,7 +484,7 @@
         {
           "key": "minimum",
           "title": "Minimum stock",
-          "description": "Whole number from 0 to 100. Opening a toffee screen tops up each kind of toffee to this number. 0 gives none.",
+          "description": "Whole number from 0, with no upper limit. Opening a toffee screen tops up each kind of toffee to this number. 0 gives none.",
           "required": true,
           "type": "kotlin.Int",
           "default": 1,

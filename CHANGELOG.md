@@ -1,3 +1,9 @@
+## [1.9.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.8.0...v1.9.0) (2026-12-24)
+
+### ✨ New Features
+
+* Add Maximum energy and lift two option limits ([53e9da5](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/commit/53e9da58343d470640efdf79b28e8f3c7144e056))
+
 ## [1.8.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.7.0...v1.8.0) (2026-12-23)
 
 ### ✨ New Features
