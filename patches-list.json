@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.13.0",
+  "version": "1.14.0",
   "patches": [
     {
       "name": "Change character gender",
@@ -48,10 +48,9 @@
     },
     {
       "name": "Easier lesson minigames",
-      "description": "Experimental. Adds the skip button to the graded spell traces of lessons; skipping gives the best grade. Slows the Focus circle down and makes its target much wider. Includes Immediate spell skip.",
+      "description": "Experimental. Adds the skip button to graded spell traces, slows the Focus circle down and widens its target, and shows the best answer to questions in green. Each part can be turned off.",
       "default": false,
       "dependencies": [
-        "RawResourcePatch",
         "RawResourcePatch"
       ],
       "compatiblePackages": [
@@ -76,7 +75,35 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "skipSpells",
+          "title": "Skip button on graded spells",
+          "description": "The skip button appears at once on every spell trace, including the graded ones of lessons. Skipping gives the best grade.",
+          "required": true,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "easyCircle",
+          "title": "Slow circle, wide target",
+          "description": "The Focus circle is about 4.5 times slower and its target much wider. Tap while the ring is green.",
+          "required": true,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "showAnswers",
+          "title": "Best answer in green",
+          "description": "Questions of lessons, dates and festivals, and choices of friendship activities.",
+          "required": true,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        }
+      ]
     },
     {
       "name": "Faster action feedback",

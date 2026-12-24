@@ -1,3 +1,9 @@
+## [1.14.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.13.0...v1.14.0) (2026-12-24)
+
+### ✨ New Features
+
+* Show the best answer in Easier lesson minigames ([06fb925](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/commit/06fb925df36ead3711da18ed4883371d888741fd))
+
 ## [1.13.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.12.0...v1.13.0) (2026-12-24)
 
 ### ✨ New Features

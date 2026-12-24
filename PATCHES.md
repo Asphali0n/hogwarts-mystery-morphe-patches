@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` - **v1.13.0** (`main`) - **18 patches** across **1 app** - back to [README](README.md)
+> Generated from `patches-list.json` - **v1.14.0** (`main`) - **18 patches** across **1 app** - back to [README](README.md)
 
 ---
 
@@ -11,7 +11,7 @@
 | Patch | Details |
 |---|---|
 | **Change character gender** | Experimental. Switches your character to the gender you choose when the game loads. The look is replaced by a random starter look, which you can edit in the wardrobe.<br><sub>Options: Gender</sub> |
-| **Easier lesson minigames** | Experimental. Adds the skip button to the graded spell traces of lessons; skipping gives the best grade. Slows the Focus circle down and makes its target much wider. Includes Immediate spell skip. |
+| **Easier lesson minigames** | Experimental. Adds the skip button to graded spell traces, slows the Focus circle down and widens its target, and shows the best answer to questions in green. Each part can be turned off.<br><sub>Options: Skip button on graded spells, Slow circle, wide target, Best answer in green</sub> |
 | **Faster action feedback** | Shortens the action button's local progress feedback from 0.3 to 0.125 seconds. |
 | **Faster dialogue text** | Reveals dialogue text at 100 characters per second. Dialogue choices and manual advancement remain available. |
 | **Faster interaction fades** | Speeds up the brief pause and fade in the action-button completion animation.<br><sub>Options: Interaction fade speed</sub> |
