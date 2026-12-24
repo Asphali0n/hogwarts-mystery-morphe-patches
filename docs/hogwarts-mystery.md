@@ -275,13 +275,19 @@ Emulated with Unicorn inside the complete library, on ARM64 and x86-64, original
 
 ## Easier lesson minigames
 
-Three settings, all on by default: `skipSpells`, `easyCircle` and `showAnswers`. A part that is turned off changes nothing in the library.
+Four settings, all on by default: `skipSpells`, `easyCircle`, `wideGreenZone` and `showAnswers`. A part that is turned off changes nothing in the library.
 
 **Graded traces.** `showSkip` combines its argument with "the gesture type is not 1". That condition is now always true. The layout of graded traces, `hp_qte_action.json`, already contains the button. This part also makes the edits of "Immediate spell skip", which show it at the right time. Both patches can be selected together.
 
 The grade comes from `FingerLingerNode::getFinalGrade`, called by `onGesturePassed`: the distance from the path selects a grade in a `QTEGradeSet`. The handler of the button now marks the trace as skipped (a negative distance, which cannot occur otherwise), and the grade with the most points is returned for it. The mark is then cleared. A trace drawn by hand keeps the grade it earned.
 
 **Focus circle.** `FocusVC::startAnimation` moves the radius between 20 and 110 in 1.75 s each way. The patch uses 8 s, and a line of 12 instead of 5. `FocusVC` looks the radius up in its `QTEGradeSet` for the green ring and for the tap. Those calls now accept any radius within 25 of the middle of the best grade's range; outside it, the game's own result applies. The ranges are sent by the server, so the actual gain depends on them. The target ring drawn on screen keeps its size: it turns green over the wider range. `FocusVC` has no time limit of its own. Dates and festivals use the same screen and are affected too.
+
+**Tapping bar.** In `FastTapVC` each tap pushes the cursor up and it falls back between taps. The round is won when the cursor stays between `regionBottom` and `regionTop` for `timeRequired` seconds in a row, before `timeAllotted` runs out. The server sends these values. `onViewLoaded` draws the green zone from the same two limits. The patch changes them at the start of `onViewLoaded`, through the first `setBarDirection` call: the bottom becomes 0.15 at most, and the top 1, which the cursor cannot pass. The cursor starts at 0, so a player who does not tap still loses. The times and the strength of a tap are unchanged. The added code is `native/wide_green_zone.c`, 0x260 bytes into `duDebugDrawTileCacheLayerRegions`.
+
+Emulated on both architectures with the game's own `onTap` and `passTime`: 24 made-up settings, each played at 0, 4, 6 and 8 taps per second. The original wins 2 or 3 rounds of 24 with taps at a steady speed, the patched library 22 to 24, and none without tapping. It has not been run in the game.
+
+**Other minigames, not changed:** pairs of cards (`MemoryMatchVC`), sorting by swiping (`SwipeSortVC`) and the Quidditch targets (`DragFocusVC`).
 
 **Questions.** Lessons, dates, festivals and spell riddles use `QuizVC`. The right answer is the first one of the question, and `m_displayOrder` says where each answer is shown. Friendship activities use `SocialEncounterView`: the choice of the friend is made at the start of the round, before the answers are shown, so the points of each answer are known. They are the sum `SocialEncounterProgress::getChoiceResults` makes: the bonus of the two choices' tags, plus the player's attribute level against the recommended one. The unlocked answer with the most points is marked; equal answers are all marked.
 

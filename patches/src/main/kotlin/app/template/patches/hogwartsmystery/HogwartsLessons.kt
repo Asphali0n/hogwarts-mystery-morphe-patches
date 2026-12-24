@@ -5,7 +5,7 @@ import app.morphe.patcher.patch.booleanOption
 @Suppress("unused")
 val easierHogwartsLessonMinigames = hogwartsPatch(
     name = "Easier lesson minigames",
-    description = "Experimental. Adds the skip button to graded spell traces, slows the Focus circle down and widens its target, and shows the best answer to questions in green. Each part can be turned off.",
+    description = "Experimental. Adds the skip button to graded spell traces, slows the Focus circle down and widens its target, widens the green zone of the tapping bar, and shows the best answer to questions in green. Each part can be turned off.",
 ) {
     val skipSpells by booleanOption(
         key = "skipSpells",
@@ -19,6 +19,13 @@ val easierHogwartsLessonMinigames = hogwartsPatch(
         default = true,
         title = "Slow circle, wide target",
         description = "The Focus circle is about 4.5 times slower and its target much wider. Tap while the ring is green.",
+        required = true,
+    )
+    val wideGreenZone by booleanOption(
+        key = "wideGreenZone",
+        default = true,
+        title = "Wide green zone on the tapping bar",
+        description = "The green zone covers the top 85% of the bar. Tap quickly and the cursor stays in it.",
         required = true,
     )
     val showAnswers by booleanOption(
@@ -36,6 +43,7 @@ val easierHogwartsLessonMinigames = hogwartsPatch(
         }
         if (easyCircle == true) editPotterLibraries(slowWideCircle)
         if (skipSpells == true || easyCircle == true) editPotterLibraries(lessonCode)
+        if (wideGreenZone == true) editPotterLibraries(wideTappingZone)
         if (showAnswers == true) editPotterLibraries(bestAnswerInGreen)
     }
 }
@@ -212,6 +220,31 @@ private val bestAnswerInGreen = PotterEdits(
                 "b8010000008a4c06ff880c0448ffc04883f80a75f04889e631d2e851739cfd4883c418c362675265" +
                 "73756c740000626741637469766500cccccccccccccccccc68705f627574746f6e5f63686f696365" +
                 "5f677265656e2e706e6700",
+        ),
+    ),
+)
+
+// FastTapVC: a call made when the screen opens also moves the limits of the green zone, used both to draw it and to judge
+// the cursor. Compiled from native/wide_green_zone.c, it sits after the code of the graded spells and of the circle.
+private val wideTappingZone = PotterEdits(
+    arm64 = listOf(
+        PotterEdit(0x02bbef8c, "c1677094", "45386c94"),
+        PotterEdit(
+            0x046cd0a0,
+            "a241201ee00314aae103152a081940f94041201e00013fd6880240f94041201e6141201e8241201e" +
+                "e00314aae103152a081940f900013fd6afffff17",
+            "e20313aa01000014489c40f90900009021d940bd001940bd0020211e8d0000544933935229c3a772" +
+                "091900b909f0a752091d00b96f2f04149a99193e",
+        ),
+    ),
+    x64 = listOf(
+        PotterEdit(0x02b11dfe, "e8fdb2df01", "e87d6cce01"),
+        PotterEdit(
+            0x047f8a80,
+            "0f114dcc4109f7f30f10501cf30f5855a4f30f1155c4498b064c89f74489feff5030f30f1055c4f3" +
+                "0f5855d4f30f1155a0498b06",
+            "4889dae900000000488b8238010000f30f1040180f2e05150000007607c740189a99193ec7401c00" +
+                "00803fe9504611009a99193e",
         ),
     ),
 )
