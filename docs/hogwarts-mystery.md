@@ -44,7 +44,7 @@ The experimental QoL patches target Hogwarts Mystery 7.4.2 (7040200) on ARM64 an
 
 ### Not verified
 
-- The repository owner plays 7.4.2 with the 12 patches of v1.6.0 enabled, but the patches have not been tested one by one in the game.
+- The repository owner reports having tested every patch of v1.14.0 in the game on 7.4.2, except "Change character gender" (24 December 2026). No detailed results were recorded.
 - The two starter campaign IDs come from the server. They may no longer be served in 7.4.2.
 - The Gradle build was not run in the porting environment, because the Morphe plugin repositories were unreachable. The Kotlin changes only replace offsets and hex literals in the existing structure.
 
@@ -235,7 +235,7 @@ The three toffees share one inventory type, `HPPlayer::INV_TYPE_BOOSTER_TIMERTOF
 
 The added code is `native/timer_toffees.c`. It replaces the start of `duDebugDrawNavMeshPortals`, which has no reference in either library.
 
-The four modified call sites were emulated with Unicorn inside the complete library, on ARM64 and x86-64: 240 cases each before patching and 400 for each of the minimums 0, 1, 2, 10, 99, 100, 1000 and 2147483647, covering repeated use, other item types, and every screen with empty and non-empty stocks. All matched. It has not been run in the game, and the server's reaction is unknown.
+The four modified call sites were emulated with Unicorn inside the complete library, on ARM64 and x86-64: 240 cases each before patching and 400 for each of the minimums 0, 1, 2, 10, 99, 100, 1000 and 2147483647, covering repeated use, other item types, and every screen with empty and non-empty stocks. All matched. The repository owner has since tested it in the game. The server's reaction has not been studied.
 
 ## Maximum energy
 
@@ -243,7 +243,7 @@ The four modified call sites were emulated with Unicorn inside the complete libr
 
 The option accepts a whole number from 1 (default 100). "No limit" is 2147483647. Energy above the maximum is kept but does not regenerate. Regeneration speed is unchanged. Level-ups and refills fill the energy to the maximum, so a very large maximum also gives that much energy at the next level-up.
 
-Emulated with Unicorn inside the complete library, on ARM64 and x86-64, original and patched: 200 random cases each for the maximums 1, 50, 500, 1000000 and 2147483647, checking the full state, percentage, time until full, energy gains and refills. All matched. It has not been run in the game, and the server's reaction is unknown.
+Emulated with Unicorn inside the complete library, on ARM64 and x86-64, original and patched: 200 random cases each for the maximums 1, 50, 500, 1000000 and 2147483647, checking the full state, percentage, time until full, energy gains and refills. All matched. The repository owner has since tested it in the game. The server's reaction has not been studied.
 
 ## Change character gender
 
@@ -261,7 +261,7 @@ Pages are the inventory item `notebook_page`. Prices in pages go through `HPPlay
 
 The exchange screen turns pages into notebooks with a separate removal, which is skipped too. Its slider still depends on the pages owned. Turning notebooks into pages still uses the notebooks. Removals requested by the game's remote corrections (`ManipManager`) are not changed.
 
-The added code replaces the start of `duDebugDrawTileCacheLayerAreas`, which has no reference in either library. The three modified calls were emulated with Unicorn inside the complete library, on ARM64 and x86-64, original and patched: 1800 random cases each, with a real inventory structure, pages and other items, sufficient, insufficient and missing balances. All matched. It has not been run in the game, and the server's reaction is unknown.
+The added code replaces the start of `duDebugDrawTileCacheLayerAreas`, which has no reference in either library. The three modified calls were emulated with Unicorn inside the complete library, on ARM64 and x86-64, original and patched: 1800 random cases each, with a real inventory structure, pages and other items, sufficient, insufficient and missing balances. All matched. The repository owner has since tested it in the game. The server's reaction has not been studied.
 
 ## Immediate spell skip
 
@@ -271,7 +271,7 @@ Setting the countdown to zero would be unsafe: the button would appear during th
 
 `showSkip` keeps the button hidden for graded traces (gesture type 1). This patch does not change that; "Easier lesson minigames" does.
 
-Emulated with Unicorn inside the complete library, on ARM64 and x86-64, original and patched: 360 cases each, covering the three gesture types, a missing tracing area, the countdown, and a tap on the button through the game's own handler. All matched. The view and the button were stand-ins. It has not been run in the game.
+Emulated with Unicorn inside the complete library, on ARM64 and x86-64, original and patched: 360 cases each, covering the three gesture types, a missing tracing area, the countdown, and a tap on the button through the game's own handler. All matched. The view and the button were stand-ins. The repository owner has since tested it in the game.
 
 ## Easier lesson minigames
 
@@ -291,7 +291,7 @@ Not marked: story dialogue, including questions a teacher asks in it. Those answ
 
 The code of the first two parts, `native/easy_lessons.c`, sits 0x100 bytes into `duDebugDrawTileCacheLayerRegions`, after that of "Immediate spell skip".
 
-Emulated with Unicorn inside the complete library, on ARM64 and x86-64, original and patched: 603 cases each, covering the circle's grade with random ranges, the two durations and the line, the three gesture types, a tap on the button through the game's own handler, and grades of traces drawn by hand. The questions add 700 cases each: 300 of `QuizVC`, and 400 friendship rounds compared with the result of the game's own `getChoiceResults` for every answer. All matched. The grade ranges, the views, the button, the tag points and the attribute levels were stand-ins. It has not been run in the game.
+Emulated with Unicorn inside the complete library, on ARM64 and x86-64, original and patched: 603 cases each, covering the circle's grade with random ranges, the two durations and the line, the three gesture types, a tap on the button through the game's own handler, and grades of traces drawn by hand. The questions add 700 cases each: 300 of `QuizVC`, and 400 friendship rounds compared with the result of the game's own `getChoiceResults` for every answer. All matched. The grade ranges, the views, the button, the tag points and the attribute levels were stand-ins. The repository owner has since tested it in the game.
 
 ## Save export and import
 
