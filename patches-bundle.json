@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-24T21:43:51",
-  "description": "## [1.14.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.13.0...v1.14.0) (2026-12-24)\n\n### ✨ New Features\n\n* Show the best answer in Easier lesson minigames ([06fb925](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/commit/06fb925df36ead3711da18ed4883371d888741fd))",
-  "download_url": "https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/releases/download/v1.14.0/patches-1.14.0.mpp",
+  "created_at": "2026-12-24T22:03:29",
+  "description": "## [1.15.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.14.0...v1.15.0) (2026-12-24)\n\n### ✨ New Features\n\n* Widen the tapping bar's green zone in Easier lesson minigames ([2f00369](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/commit/2f0036989e2ee5cd35cf700b2ee6c259c159da30))",
+  "download_url": "https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/releases/download/v1.15.0/patches-1.15.0.mpp",
   "signature_download_url": "",
-  "version": "1.14.0"
+  "version": "1.15.0"
 }

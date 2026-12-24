@@ -1,3 +1,9 @@
+## [1.15.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.14.0...v1.15.0) (2026-12-24)
+
+### ✨ New Features
+
+* Widen the tapping bar's green zone in Easier lesson minigames ([2f00369](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/commit/2f0036989e2ee5cd35cf700b2ee6c259c159da30))
+
 ## [1.14.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.13.0...v1.14.0) (2026-12-24)
 
 ### ✨ New Features

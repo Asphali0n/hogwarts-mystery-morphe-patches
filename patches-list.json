@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.14.0",
+  "version": "1.15.0",
   "patches": [
     {
       "name": "Change character gender",
@@ -48,7 +48,7 @@
     },
     {
       "name": "Easier lesson minigames",
-      "description": "Experimental. Adds the skip button to graded spell traces, slows the Focus circle down and widens its target, and shows the best answer to questions in green. Each part can be turned off.",
+      "description": "Experimental. Adds the skip button to graded spell traces, slows the Focus circle down and widens its target, widens the green zone of the tapping bar, and shows the best answer to questions in green. Each part can be turned off.",
       "default": false,
       "dependencies": [
         "RawResourcePatch"
@@ -89,6 +89,15 @@
           "key": "easyCircle",
           "title": "Slow circle, wide target",
           "description": "The Focus circle is about 4.5 times slower and its target much wider. Tap while the ring is green.",
+          "required": true,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "wideGreenZone",
+          "title": "Wide green zone on the tapping bar",
+          "description": "The green zone covers the top 85% of the bar. Tap quickly and the cursor stays in it.",
           "required": true,
           "type": "kotlin.Boolean",
           "default": true,
