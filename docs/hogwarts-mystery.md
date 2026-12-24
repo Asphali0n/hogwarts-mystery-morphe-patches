@@ -255,6 +255,14 @@ The previous look is not kept, and switching back gives another random look. The
 
 Emulated with Unicorn inside the complete library, on ARM64 and x86-64, original and patched: 80 cases each for both targets, covering the same gender, the other gender, no character yet, and a missing model. The order of calls, arguments, registers and memory were as expected. The game's configuration is downloaded, not bundled, so the random look, the model loading and the notification handlers were replaced by stand-ins. It has not been run in the game, and the server's reaction is unknown.
 
+## No page consumption
+
+Pages are the inventory item `notebook_page`. Prices in pages go through `HPPlayer::canAfford`, then `HPPlayer::spend`. `native/keep_pages.c` makes the check accept any page balance and skips the debit, for this item only. The price shown and the "inventory spent" progress event are kept, so goals that count spent pages should still advance.
+
+The exchange screen turns pages into notebooks with a separate removal, which is skipped too. Its slider still depends on the pages owned. Turning notebooks into pages still uses the notebooks. Removals requested by the game's remote corrections (`ManipManager`) are not changed.
+
+The added code replaces the start of `duDebugDrawTileCacheLayerAreas`, which has no reference in either library. The three modified calls were emulated with Unicorn inside the complete library, on ARM64 and x86-64, original and patched: 1800 random cases each, with a real inventory structure, pages and other items, sufficient, insufficient and missing balances. All matched. It has not been run in the game, and the server's reaction is unknown.
+
 ## Save export and import
 
 The saved game lives on the server. The game finds a guest account with the `identifier` value of its default preferences (`com.tinyco.potter_preferences`), first derived from `ANDROID_ID`, which depends on the signing key. `files/last_save` in external storage is only a cache, kept when the server answers `local_save_ok`.
