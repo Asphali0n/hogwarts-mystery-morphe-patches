@@ -275,7 +275,7 @@ Emulated with Unicorn inside the complete library, on ARM64 and x86-64, original
 
 ## Easier lesson minigames
 
-Four settings, all on by default: `skipSpells`, `easyCircle`, `wideGreenZone` and `showAnswers`. A part that is turned off changes nothing in the library.
+Seven settings, all on by default: `skipSpells`, `easyCircle`, `wideGreenZone`, `easyCards`, `easySorting`, `easyTargets` and `showAnswers`. A part that is turned off changes nothing in the library.
 
 **Graded traces.** `showSkip` combines its argument with "the gesture type is not 1". That condition is now always true. The layout of graded traces, `hp_qte_action.json`, already contains the button. This part also makes the edits of "Immediate spell skip", which show it at the right time. Both patches can be selected together.
 
@@ -287,7 +287,19 @@ The grade comes from `FingerLingerNode::getFinalGrade`, called by `onGesturePass
 
 Emulated on both architectures with the game's own `onTap` and `passTime`: 24 made-up settings, each played at 0, 4, 6 and 8 taps per second. The original wins 2 or 3 rounds of 24 with taps at a steady speed, the patched library 22 to 24, and none without tapping. It has not been run in the game.
 
-**Other minigames, not changed:** pairs of cards (`MemoryMatchVC`), sorting by swiping (`SwipeSortVC`) and the Quidditch targets (`DragFocusVC`).
+**Card pairs.** In `MemoryMatchVC` each card has a back and a front view. `MemoryMatchCard::onViewLoaded` now gives the back the picture of the front (`frontImage`), so all pairs are visible. The frame of the back stays, which tells turned cards apart. The clock runs three times as long.
+
+**Sorting.** `SwipeSortVC::checkVictory` looks up the area each object belongs to and the areas it is in. An object in a wrong area now takes the path of a right one, so any area is accepted; one left in the starting area still does not count. The clock runs three times as long.
+
+**Quidditch targets.** `DragFocusVC` is used in matches, dates and festivals. Its rules change as follows:
+
+- The grade depended on the size of the shrinking ring at the moment of the hit. Any hit now gets the grade with the most points, and the ring stays green.
+- The finger reaches targets from twice as far (`isLinkOverlappingTarget`).
+- Barriers around targets and Bludgers are ignored, and targets with an order can be hit in any order.
+- As a keeper, being in front of the goal before the ball used to be a miss. The contact now waits for the ball.
+- The round lasts twice as long. A target that is never touched is still missed.
+
+The code of these three parts, `native/easy_games.c`, replaces the start of `dtObstacleAvoidanceDebugData::normalizeSamples`, which has no reference in either library. Emulated on both architectures, original and patched: about 1,850 checks each, with the game's own `checkVictory`, `isLinkOverlappingTarget` and `checkForTargetsCollision`. All matched. The positions, areas and grades were stand-ins. It has not been run in the game.
 
 **Questions.** Lessons, dates, festivals and spell riddles use `QuizVC`. The right answer is the first one of the question, and `m_displayOrder` says where each answer is shown. Friendship activities use `SocialEncounterView`: the choice of the friend is made at the start of the round, before the answers are shown, so the points of each answer are known. They are the sum `SocialEncounterProgress::getChoiceResults` makes: the bonus of the two choices' tags, plus the player's attribute level against the recommended one. The unlocked answer with the most points is marked; equal answers are all marked.
 

@@ -5,7 +5,7 @@ import app.morphe.patcher.patch.booleanOption
 @Suppress("unused")
 val easierHogwartsLessonMinigames = hogwartsPatch(
     name = "Easier lesson minigames",
-    description = "Experimental. Adds the skip button to graded spell traces, slows the Focus circle down and widens its target, widens the green zone of the tapping bar, and shows the best answer to questions in green. Each part can be turned off.",
+    description = "Experimental. Adds the skip button to graded spell traces, slows the Focus circle down and widens its target, widens the green zone of the tapping bar, shows the best answer to questions in green, and makes card pairs, sorting and Quidditch targets much easier. Each part can be turned off.",
 ) {
     val skipSpells by booleanOption(
         key = "skipSpells",
@@ -28,6 +28,27 @@ val easierHogwartsLessonMinigames = hogwartsPatch(
         description = "The green zone covers the top 85% of the bar. Tap quickly and the cursor stays in it.",
         required = true,
     )
+    val easyCards by booleanOption(
+        key = "easyCards",
+        default = true,
+        title = "Card pairs shown",
+        description = "Every card keeps showing its picture, and the time is three times longer.",
+        required = true,
+    )
+    val easySorting by booleanOption(
+        key = "easySorting",
+        default = true,
+        title = "Sorting accepts any side",
+        description = "An object counts as sorted in any of the areas, and the time is three times longer.",
+        required = true,
+    )
+    val easyTargets by booleanOption(
+        key = "easyTargets",
+        default = true,
+        title = "Easy Quidditch targets",
+        description = "Any hit gets the best grade, from twice as far, in any order. Bludgers and barriers no longer count, and the time is twice as long.",
+        required = true,
+    )
     val showAnswers by booleanOption(
         key = "showAnswers",
         default = true,
@@ -44,6 +65,10 @@ val easierHogwartsLessonMinigames = hogwartsPatch(
         if (easyCircle == true) editPotterLibraries(slowWideCircle)
         if (skipSpells == true || easyCircle == true) editPotterLibraries(lessonCode)
         if (wideGreenZone == true) editPotterLibraries(wideTappingZone)
+        if (easyCards == true) editPotterLibraries(shownCards)
+        if (easySorting == true) editPotterLibraries(sortingAnywhere)
+        if (easyTargets == true) editPotterLibraries(easyFlyingTargets)
+        if (easyCards == true || easySorting == true || easyTargets == true) editPotterLibraries(gamesCode)
         if (showAnswers == true) editPotterLibraries(bestAnswerInGreen)
     }
 }
@@ -245,6 +270,96 @@ private val wideTappingZone = PotterEdits(
                 "0f5855d4f30f1155a0498b06",
             "4889dae900000000488b8238010000f30f1040180f2e05150000007607c740189a99193ec7401c00" +
                 "00803fe9504611009a99193e",
+        ),
+    ),
+)
+
+// MemoryMatchVC: the back of a card gets the picture of its front, and the clock is longer.
+private val shownCards = PotterEdits(
+    arm64 = listOf(
+        PotterEdit(0x035d39d8, "3abc4794", "78214494"),
+        PotterEdit(0x035cdc58, "02c10091", "02610091"),
+    ),
+    x64 = listOf(
+        PotterEdit(0x035bc8bd, "e8dea43301", "e8c6e52401"),
+        PotterEdit(0x035b62ba, "4883c230", "4883c218"),
+    ),
+)
+
+// SwipeSortVC::checkVictory: an object in a wrong area takes the path of a right one. The clock is longer.
+private val sortingAnywhere = PotterEdits(
+    arm64 = listOf(
+        PotterEdit(0x03a94920, "78f23494", "a91d3194"),
+        PotterEdit(0x03a96824, "b7ea3494", "e8153194"),
+        PotterEdit(0x03a97c98, "08576c39", "76ffff17"),
+    ),
+    x64 = listOf(
+        PotterEdit(0x03ade276, "e81573e200", "e81accd200"),
+        PotterEdit(0x03ae07d4, "e8b74de200", "e8bca6d200"),
+        PotterEdit(0x03ae1daa, "4c8ba5b0feffff", "e9e1feffff6690"),
+    ),
+)
+
+// DragFocusVC: best grade for any hit, no barrier, no Bludger, no order, a doubled reach, a keeper who waits for the ball,
+// and longer clocks.
+private val easyFlyingTargets = PotterEdits(
+    arm64 = listOf(
+        PotterEdit(0x02a0a800, "b0e07694", "f3457394"),
+        PotterEdit(0x02a0c0e4, "6bda7694", "b33f7394"),
+        PotterEdit(0x02a02a88, "3e6b7794", "57657394"),
+        PotterEdit(0x02a05ce8, "a65e7794", "bf587394"),
+        PotterEdit(0x02a05d3c, "915e7794", "aa587394"),
+        PotterEdit(0x02a0f98c, "b5387794", "a8317394"),
+        PotterEdit(0x02a0fa9c, "79387794", "00008052"),
+        PotterEdit(0x02a0f130, "c43a7794", "1f2003d5"),
+        PotterEdit(0x02a10458, "c1070054", "1f2003d5"),
+        PotterEdit(0x02a1017c, "28eba772", "28fba772"),
+    ),
+    x64 = listOf(
+        PotterEdit(0x0293a363, "e838cafb01", "e8360bed01"),
+        PotterEdit(0x0293c2fa, "e871aafb01", "e881ebec01"),
+        PotterEdit(0x02932007, "e8d4f9fd01", "e8b48eed01"),
+        PotterEdit(0x02935496, "e845c5fd01", "e8255aed01"),
+        PotterEdit(0x029354eb, "e8f0c4fd01", "e8d059ed01"),
+        PotterEdit(0x0293ffbc, "e80f1ffd01", "e841afec01"),
+        PotterEdit(0x029400c7, "e8241efd01", "31c00f1f00"),
+        PotterEdit(0x0293f628, "e88328fd01", "0f1f440000"),
+        PotterEdit(0x029409f3, "0f85fd000000", "660f1f440000"),
+        PotterEdit(0x0294079c, "f30f5905d0f0f4fe", "0f1f840000000000"),
+    ),
+)
+
+// Used by the three groups above. Compiled from native/easy_games.c, placed in
+// dtObstacleAvoidanceDebugData::normalizeSamples, which nothing refers to.
+private val gamesCode = PotterEdits(
+    arm64 = listOf(
+        PotterEdit(
+            0x046dbfb0,
+            "0b2700540a10a012090c40f9eb0308aa4001271e0a10b0124101271eea0309aa424540bc2020221e" +
+                "214c221e0020221e00cc221e6b0500f141ffff540038211e02102e1eea4d82526a50a7724401271e" +
+                "4318201e0020241e00f6034f63cc221e1f21007162000054ea031faa180000142404044e0a6d7d92" +
+                "2b410091ec030aaa65997fad8c2100f1a5d4a44ec6d4a44ea590834fc690834fa7e4a06ed0e4a06e" +
+                "b1e8a04e051ca76ec7e8a04e061cb06ea51c714ec61c674e65993fad6b810091",
+            "e30315aa080000140110211e0008211ec09a03142104018bced403140028201ebc9a0314602042bd" +
+                "0028201e602002bdac9a031409a841a93f010aebe0010054e8031faa2b0140f9a80000b4618940bd" +
+                "028940bd2020221e4d000054e8030baa292100913f010aebe1feff54680000b4e00308aac0035fd6" +
+                "d6050414fe0f1ef8f44f01a9f30300aa002041f9400100b4f40301aa86528c9760000037e0031f2a" +
+                "05000014e00313aae10314aa0107049400000012f44f41a9fe0742f8c0035fd6",
+        ),
+    ),
+    x64 = listOf(
+        PotterEdit(
+            0x0480ae80,
+            "4863074885c00f8e7d070000488b4f1889c283e20383f8047314f30f100d8a4b08fdf30f1005d24a" +
+                "08fd31f6eb624189c04181e0fcffff7ff30f100d6c4b08fdf30f1005b44a08fd31f6660f1f440000" +
+                "f30f1014b1f30f105cb104f30f5dc2f30f5fcaf30f5dc3f30f5fcbf30f1054b108f30f5dc2f30f5f" +
+                "caf30f1054b10cf30f5dc2f30f5fca4883c6044939f075c04885d27421488d34b14531c00f1f4000" +
+                "f3420f101486f30f5dc2f30f5fca49ffc04c39c275eaf30f5cc8f30f10151e47",
+            "4c89f9e91f000000f30f5905ac000000e90bbf0e00488d3476e9f2a60f00f30f58c0e9f9be0e00f3" +
+                "0f108120020000f30f58c0f30f118120020000e9b0be0e00488b4f18488b57204839d10f840f6b10" +
+                "0031c0488b314885c07411f30f108e880000000f2e888800000076034889f04883c1084839d175db" +
+                "4885c00f84df6a1000c341574156534989ff488bbf4002000031db4885ff741c4989f6e8504911fe" +
+                "a80174104c89ff4c89f6e8a16f100089c383e30189d85b415e415fc300004040",
         ),
     ),
 )

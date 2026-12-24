@@ -43,7 +43,7 @@ All patches are opt-in.
 | Change character gender | Switches your character to female or male when the game loads. The look is replaced by a random starter look. |
 | No page consumption | Keeps your pages when you replay a Memory Book event or exchange pages for notebooks. Events can be started at any balance. |
 | Immediate spell skip | Shows the skip button as soon as a spell has to be traced. Graded traces, where the game never offers it, are unchanged. |
-| Easier lesson minigames | Four parts, each with its own setting: graded spell traces get the skip button, and skipping gives the best grade (this part includes "Immediate spell skip"); the Focus circle is about 4.5 times slower and its target much wider; the green zone of the tapping bar covers 85% of it; the best answer to a question is shown in green, in lessons, dates, festivals and friendship activities. |
+| Easier lesson minigames | Seven parts, each with its own setting: graded spell traces get the skip button, and skipping gives the best grade (this part includes "Immediate spell skip"); the Focus circle is about 4.5 times slower and its target much wider; the green zone of the tapping bar covers 85% of it; card pairs stay visible; sorting accepts any side; Quidditch targets give the best grade for any hit, without Bludgers, barriers or order; the best answer to a question is shown in green, in lessons, dates, festivals and friendship activities. |
 | Save export and import | Lets the companion app HM Sauvegarde export the game's account to a file and import it back, without root. |
 
 <!-- PATCHES_START -->
