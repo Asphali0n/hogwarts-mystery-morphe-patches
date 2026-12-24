@@ -1,3 +1,9 @@
+## [1.16.1](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.16.0...v1.16.1) (2026-12-24)
+
+### 🐛 Bug Fixes
+
+* Draw the Focus circle's wide target instead of thickening the moving line ([4bb743a](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/commit/4bb743a5cd7e3db051fcfcb3324897a9144a369c))
+
 ## [1.16.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.15.0...v1.16.0) (2026-12-24)
 
 ### ✨ New Features
