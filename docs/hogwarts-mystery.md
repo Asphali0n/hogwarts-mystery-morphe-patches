@@ -263,6 +263,16 @@ The exchange screen turns pages into notebooks with a separate removal, which is
 
 The added code replaces the start of `duDebugDrawTileCacheLayerAreas`, which has no reference in either library. The three modified calls were emulated with Unicorn inside the complete library, on ARM64 and x86-64, original and patched: 1800 random cases each, with a real inventory structure, pages and other items, sufficient, insufficient and missing balances. All matched. It has not been run in the game, and the server's reaction is unknown.
 
+## Immediate spell skip
+
+`GestureCheckVC` is the screen where a spell is traced. It counts down `timeUntilSkipButton` seconds, a value read from `GameParams`, then calls its own `showSkip(true)`. The button calls `onSkip`, which runs `onGesturePassed`: a skipped trace is a successful one.
+
+Setting the countdown to zero would be unsafe: the button would appear during the introduction, before the tracing area (`GestureCheckVC+0x158`) exists, and `onGesturePassed` raises an error without it. The patch calls `showSkip(true)` from `onPreEventsFinished` instead, right after the area is created, for every gesture of a sequence. The countdown no longer shows the button, so it cannot come back after a skip. The added code, `native/spell_skip.c`, replaces the start of `duDebugDrawTileCacheLayerRegions`, which has no reference in either library.
+
+`showSkip` keeps the button hidden for graded traces (gesture type 1). The patch does not change that.
+
+Emulated with Unicorn inside the complete library, on ARM64 and x86-64, original and patched: 360 cases each, covering the three gesture types, a missing tracing area, the countdown, and a tap on the button through the game's own handler. All matched. The view and the button were stand-ins. It has not been run in the game.
+
 ## Save export and import
 
 The saved game lives on the server. The game finds a guest account with the `identifier` value of its default preferences (`com.tinyco.potter_preferences`), first derived from `ANDROID_ID`, which depends on the signing key. `files/last_save` in external storage is only a cache, kept when the server answers `local_save_ok`.
