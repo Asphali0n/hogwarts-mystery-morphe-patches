@@ -245,6 +245,16 @@ The option accepts a whole number from 1 (default 100). "No limit" is 2147483647
 
 Emulated with Unicorn inside the complete library, on ARM64 and x86-64, original and patched: 200 random cases each for the maximums 1, 50, 500, 1000000 and 2147483647, checking the full state, percentage, time until full, energy gains and refills. All matched. It has not been run in the game, and the server's reaction is unknown.
 
+## Change character gender
+
+The gender is not stored on its own: it comes from the character model saved in `HPAvatar`, `c_avatar_female_base` or `c_avatar_male_base`. Dialogue, outfits and cutscenes read it from there.
+
+When the save has finished loading, `HPAvatar::onPlayerLoaded` runs `native/change_gender.c`. If the saved gender differs from the `gender` option, it does what the game's own `AvatarGenderPickerVC` does for a new player: `HPAvatar::setActor`, then `HPAvatar::setCustomization` with a random starter look. The game then saves the new character as usual, so later launches change nothing. A new player who has not chosen yet is left alone.
+
+The previous look is not kept, and switching back gives another random look. The lists of owned clothes and the name are not modified, but the game filters items by gender. The added code replaces the start of `duDebugDrawTileCacheContours`, which has no reference in either library.
+
+Emulated with Unicorn inside the complete library, on ARM64 and x86-64, original and patched: 80 cases each for both targets, covering the same gender, the other gender, no character yet, and a missing model. The order of calls, arguments, registers and memory were as expected. The game's configuration is downloaded, not bundled, so the random look, the model loading and the notification handlers were replaced by stand-ins. It has not been run in the game, and the server's reaction is unknown.
+
 ## Save export and import
 
 The saved game lives on the server. The game finds a guest account with the `identifier` value of its default preferences (`com.tinyco.potter_preferences`), first derived from `ANDROID_ID`, which depends on the signing key. `files/last_save` in external storage is only a cache, kept when the server answers `local_save_ok`.
