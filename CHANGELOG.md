@@ -1,3 +1,9 @@
+## [1.12.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.11.0...v1.12.0) (2026-12-24)
+
+### ✨ New Features
+
+* Add Immediate spell skip patch ([e5a7e86](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/commit/e5a7e865772218fe8c1395fbf93f349186d14a12))
+
 ## [1.11.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.10.0...v1.11.0) (2026-12-24)
 
 ### ✨ New Features

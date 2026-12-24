@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` - **v1.11.0** (`main`) - **16 patches** across **1 app** - back to [README](README.md)
+> Generated from `patches-list.json` - **v1.12.0** (`main`) - **17 patches** across **1 app** - back to [README](README.md)
 
 ---
 
@@ -17,6 +17,7 @@
 | **Faster lesson feedback** | Shortens the pauses after focus minigames and lesson banners while keeping earned grades and lesson progress. |
 | **Full health in duels** | Keeps your health at its maximum during duels and other turn-based fights. Your opponent still loses health normally. |
 | **Hide automatic paid greeting** | Hides the paid greeting and two verified automatic starter offers. The shop and manually opened offers remain available. |
+| **Immediate spell skip** | Experimental. Shows the game's skip button as soon as a spell has to be traced, without the usual wait. Skipping counts as a successful trace. |
 | **Maximum energy** | Experimental. Sets the maximum energy to a number you choose, from 1 with no upper limit. Energy already owned above it is kept.<br><sub>Options: Maximum energy</sub> |
 | **No energy consumption** | Keeps action costs without debiting energy. By default, each tap advances one point, even at an empty balance.<br><sub>Options: Interaction taps</sub> |
 | **No page consumption** | Experimental. Keeps your pages when you replay an event in the Memory Book or exchange pages for notebooks. Memory Book events can be started at any balance. |

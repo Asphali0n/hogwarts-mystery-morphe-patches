@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-24T13:22:20",
-  "description": "## [1.11.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.10.0...v1.11.0) (2026-12-24)\n\n### ✨ New Features\n\n* Add No page consumption patch ([d6ea18b](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/commit/d6ea18bb5d4c2b17f03fa734c4da1aa40f364cf8))",
-  "download_url": "https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/releases/download/v1.11.0/patches-1.11.0.mpp",
+  "created_at": "2026-12-24T21:15:50",
+  "description": "## [1.12.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.11.0...v1.12.0) (2026-12-24)\n\n### ✨ New Features\n\n* Add Immediate spell skip patch ([e5a7e86](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/commit/e5a7e865772218fe8c1395fbf93f349186d14a12))",
+  "download_url": "https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/releases/download/v1.12.0/patches-1.12.0.mpp",
   "signature_download_url": "",
-  "version": "1.11.0"
+  "version": "1.12.0"
 }
