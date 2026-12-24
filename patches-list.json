@@ -1,7 +1,51 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "patches": [
+    {
+      "name": "Change character gender",
+      "description": "Experimental. Switches your character to the gender you choose when the game loads. The look is replaced by a random starter look, which you can edit in the wardrobe.",
+      "default": false,
+      "dependencies": [
+        "RawResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinyco.potter",
+          "name": "Harry Potter: Hogwarts Mystery",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#709CA0",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "7.4.2",
+              "versionCodes": {
+                "ARM64_V8A": 7040200,
+                "X86_64": 7040200
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": "Requires the original 7.4.2 APKM and an ARM64 or x86_64 device."
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "gender",
+          "title": "Gender",
+          "description": "Nothing changes if your character already has this gender.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "female",
+          "values": {
+            "Female": "female",
+            "Male": "male"
+          }
+        }
+      ]
+    },
     {
       "name": "Faster action feedback",
       "description": "Shortens the action button's local progress feedback from 0.3 to 0.125 seconds.",

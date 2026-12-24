@@ -1,3 +1,9 @@
+## [1.10.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.9.0...v1.10.0) (2026-12-24)
+
+### ✨ New Features
+
+* Add Change character gender patch ([5da84a9](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/commit/5da84a9c580fafcb1195f882a4988b006a303bda))
+
 ## [1.9.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.8.0...v1.9.0) (2026-12-24)
 
 ### ✨ New Features

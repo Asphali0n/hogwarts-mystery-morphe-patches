@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` - **v1.9.0** (`main`) - **14 patches** across **1 app** - back to [README](README.md)
+> Generated from `patches-list.json` - **v1.10.0** (`main`) - **15 patches** across **1 app** - back to [README](README.md)
 
 ---
 
@@ -10,6 +10,7 @@
 
 | Patch | Details |
 |---|---|
+| **Change character gender** | Experimental. Switches your character to the gender you choose when the game loads. The look is replaced by a random starter look, which you can edit in the wardrobe.<br><sub>Options: Gender</sub> |
 | **Faster action feedback** | Shortens the action button's local progress feedback from 0.3 to 0.125 seconds. |
 | **Faster dialogue text** | Reveals dialogue text at 100 characters per second. Dialogue choices and manual advancement remain available. |
 | **Faster interaction fades** | Speeds up the brief pause and fade in the action-button completion animation.<br><sub>Options: Interaction fade speed</sub> |
