@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.15.0",
+  "version": "1.16.0",
   "patches": [
     {
       "name": "Change character gender",
@@ -48,7 +48,7 @@
     },
     {
       "name": "Easier lesson minigames",
-      "description": "Experimental. Adds the skip button to graded spell traces, slows the Focus circle down and widens its target, widens the green zone of the tapping bar, and shows the best answer to questions in green. Each part can be turned off.",
+      "description": "Experimental. Adds the skip button to graded spell traces, slows the Focus circle down and widens its target, widens the green zone of the tapping bar, shows the best answer to questions in green, and makes card pairs, sorting and Quidditch targets much easier. Each part can be turned off.",
       "default": false,
       "dependencies": [
         "RawResourcePatch"
@@ -98,6 +98,33 @@
           "key": "wideGreenZone",
           "title": "Wide green zone on the tapping bar",
           "description": "The green zone covers the top 85% of the bar. Tap quickly and the cursor stays in it.",
+          "required": true,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "easyCards",
+          "title": "Card pairs shown",
+          "description": "Every card keeps showing its picture, and the time is three times longer.",
+          "required": true,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "easySorting",
+          "title": "Sorting accepts any side",
+          "description": "An object counts as sorted in any of the areas, and the time is three times longer.",
+          "required": true,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "easyTargets",
+          "title": "Easy Quidditch targets",
+          "description": "Any hit gets the best grade, from twice as far, in any order. Bludgers and barriers no longer count, and the time is twice as long.",
           "required": true,
           "type": "kotlin.Boolean",
           "default": true,

@@ -1,3 +1,9 @@
+## [1.16.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.15.0...v1.16.0) (2026-12-24)
+
+### ✨ New Features
+
+* Make card pairs, sorting and Quidditch targets easier in Easier lesson minigames ([f20e827](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/commit/f20e827bfc09b6c8b1cb23fa38b0ed4049b75e98))
+
 ## [1.15.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.14.0...v1.15.0) (2026-12-24)
 
 ### ✨ New Features
