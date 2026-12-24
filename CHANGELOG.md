@@ -1,3 +1,9 @@
+## [1.11.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.10.0...v1.11.0) (2026-12-24)
+
+### ✨ New Features
+
+* Add No page consumption patch ([d6ea18b](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/commit/d6ea18bb5d4c2b17f03fa734c4da1aa40f364cf8))
+
 ## [1.10.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.9.0...v1.10.0) (2026-12-24)
 
 ### ✨ New Features

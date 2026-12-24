@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` - **v1.10.0** (`main`) - **15 patches** across **1 app** - back to [README](README.md)
+> Generated from `patches-list.json` - **v1.11.0** (`main`) - **16 patches** across **1 app** - back to [README](README.md)
 
 ---
 
@@ -19,6 +19,7 @@
 | **Hide automatic paid greeting** | Hides the paid greeting and two verified automatic starter offers. The shop and manually opened offers remain available. |
 | **Maximum energy** | Experimental. Sets the maximum energy to a number you choose, from 1 with no upper limit. Energy already owned above it is kept.<br><sub>Options: Maximum energy</sub> |
 | **No energy consumption** | Keeps action costs without debiting energy. By default, each tap advances one point, even at an empty balance.<br><sub>Options: Interaction taps</sub> |
+| **No page consumption** | Experimental. Keeps your pages when you replay an event in the Memory Book or exchange pages for notebooks. Memory Book events can be started at any balance. |
 | **Quicker outfit previews** | Shortens avatar preview camera transitions when changing clothing categories or slots. |
 | **Quicker reward reveals** | Shortens three pauses in the reward reveal screen while keeping the original reward and collection flow. |
 | **Save export and import** | Lets the companion app HM Sauvegarde export the game's account to a file and import it back, without root. |
