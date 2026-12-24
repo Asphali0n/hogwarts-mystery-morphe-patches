@@ -275,15 +275,23 @@ Emulated with Unicorn inside the complete library, on ARM64 and x86-64, original
 
 ## Easier lesson minigames
 
-**Graded traces.** `showSkip` combines its argument with "the gesture type is not 1". That condition is now always true. The layout of graded traces, `hp_qte_action.json`, already contains the button. The patch depends on "Immediate spell skip", which shows it at the right time.
+Three settings, all on by default: `skipSpells`, `easyCircle` and `showAnswers`. A part that is turned off changes nothing in the library.
+
+**Graded traces.** `showSkip` combines its argument with "the gesture type is not 1". That condition is now always true. The layout of graded traces, `hp_qte_action.json`, already contains the button. This part also makes the edits of "Immediate spell skip", which show it at the right time. Both patches can be selected together.
 
 The grade comes from `FingerLingerNode::getFinalGrade`, called by `onGesturePassed`: the distance from the path selects a grade in a `QTEGradeSet`. The handler of the button now marks the trace as skipped (a negative distance, which cannot occur otherwise), and the grade with the most points is returned for it. The mark is then cleared. A trace drawn by hand keeps the grade it earned.
 
 **Focus circle.** `FocusVC::startAnimation` moves the radius between 20 and 110 in 1.75 s each way. The patch uses 8 s, and a line of 12 instead of 5. `FocusVC` looks the radius up in its `QTEGradeSet` for the green ring and for the tap. Those calls now accept any radius within 25 of the middle of the best grade's range; outside it, the game's own result applies. The ranges are sent by the server, so the actual gain depends on them. The target ring drawn on screen keeps its size: it turns green over the wider range. `FocusVC` has no time limit of its own. Dates and festivals use the same screen and are affected too.
 
-The added code, `native/easy_lessons.c`, sits 0x100 bytes into `duDebugDrawTileCacheLayerRegions`, after that of "Immediate spell skip".
+**Questions.** Lessons, dates, festivals and spell riddles use `QuizVC`. The right answer is the first one of the question, and `m_displayOrder` says where each answer is shown. Friendship activities use `SocialEncounterView`: the choice of the friend is made at the start of the round, before the answers are shown, so the points of each answer are known. They are the sum `SocialEncounterProgress::getChoiceResults` makes: the bonus of the two choices' tags, plus the player's attribute level against the recommended one. The unlocked answer with the most points is marked; equal answers are all marked.
 
-Emulated with Unicorn inside the complete library, on ARM64 and x86-64, original and patched: 603 cases each, covering the circle's grade with random ranges, the two durations and the line, the three gesture types, a tap on the button through the game's own handler, and grades of traces drawn by hand. All matched. The grade ranges, the view and the button were stand-ins. It has not been run in the game.
+Both screens use the same layout for an answer, `hp_social_option_cell_v2.json`. Its `bgResult` background is what the game uses to show a result. The patch loads `hp_button_choice_green.png` into it with the game's own `Sprite::loadImage` as soon as the answer is filled. The added code, `native/show_answers.c`, replaces the start of `dtNavMeshDataSwapEndian`, which has no reference in either library.
+
+Not marked: story dialogue, including questions a teacher asks in it. Those answers only lead to another line of dialogue, and any reward is in scripts sent by the server. During a date, an answer without a minigame always counts as a success, so there is nothing to mark.
+
+The code of the first two parts, `native/easy_lessons.c`, sits 0x100 bytes into `duDebugDrawTileCacheLayerRegions`, after that of "Immediate spell skip".
+
+Emulated with Unicorn inside the complete library, on ARM64 and x86-64, original and patched: 603 cases each, covering the circle's grade with random ranges, the two durations and the line, the three gesture types, a tap on the button through the game's own handler, and grades of traces drawn by hand. The questions add 700 cases each: 300 of `QuizVC`, and 400 friendship rounds compared with the result of the game's own `getChoiceResults` for every answer. All matched. The grade ranges, the views, the button, the tag points and the attribute levels were stand-ins. It has not been run in the game.
 
 ## Save export and import
 

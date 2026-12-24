@@ -1,81 +1,217 @@
 package app.template.patches.hogwartsmystery
 
+import app.morphe.patcher.patch.booleanOption
+
 @Suppress("unused")
 val easierHogwartsLessonMinigames = hogwartsPatch(
     name = "Easier lesson minigames",
-    description = "Experimental. Adds the skip button to the graded spell traces of lessons; skipping gives the best grade. Slows the Focus circle down and makes its target much wider. Includes Immediate spell skip.",
+    description = "Experimental. Adds the skip button to graded spell traces, slows the Focus circle down and widens its target, and shows the best answer to questions in green. Each part can be turned off.",
 ) {
-    dependsOn(immediateHogwartsSpellSkip)
+    val skipSpells by booleanOption(
+        key = "skipSpells",
+        default = true,
+        title = "Skip button on graded spells",
+        description = "The skip button appears at once on every spell trace, including the graded ones of lessons. Skipping gives the best grade.",
+        required = true,
+    )
+    val easyCircle by booleanOption(
+        key = "easyCircle",
+        default = true,
+        title = "Slow circle, wide target",
+        description = "The Focus circle is about 4.5 times slower and its target much wider. Tap while the ring is green.",
+        required = true,
+    )
+    val showAnswers by booleanOption(
+        key = "showAnswers",
+        default = true,
+        title = "Best answer in green",
+        description = "Questions of lessons, dates and festivals, and choices of friendship activities.",
+        required = true,
+    )
 
     execute {
-        // GestureCheckVC: showSkip no longer hides the button for graded traces, and a skipped one gets the best grade.
-        // FocusVC: each half of the circle's movement takes 8 s instead of 1.75 s, its line is thicker, and the radius
-        // is graded by code that accepts a wider range. The added code is compiled from native/easy_lessons.c and sits
-        // after that of "Immediate spell skip" in duDebugDrawTileCacheLayerRegions, a debug routine nothing refers to.
-        editPotterLibraries(
-            arm64 = listOf(
-                PotterEdit(0x02c5709c, "b9196e94", "a9d76994"),
-                PotterEdit(0x02c570e0, "a8196e94", "98d76994"),
-                PotterEdit(0x02c57504, "9f186e94", "8fd66994"),
-                PotterEdit(0x02c57670, "44186e94", "34d66994"),
-                PotterEdit(0x02c5776c, "05186e94", "f5d56994"),
-                PotterEdit(0x02ce5fc8, "0a066c94", "fe9b6794"),
-                PotterEdit(0x02cde64c, "cd1b6c94", "65ba6794"),
-                PotterEdit(0x02cdb8e8, "f7079f1a", "37008052"),
-                PotterEdit(0x02c56b78, "00902f1e", "0010241e"),
-                PotterEdit(0x02c56c20, "00902f1e", "0010241e"),
-                PotterEdit(0x02c56aa4, "0190221e", "0110251e"),
-                PotterEdit(
-                    0x046ccf40,
-                    "f0031faa6f651a538801084b1b188052e82f00b9a801094b3c109052e82b00b9c8010a4bfa010b4b" +
-                        "e81f00b906000014e8c340a93903178b100600911f0208ebe00a00540e02221ef8031faaf00b00f9" +
-                        "0400001418070091ff0218eba0feff54680a40f90801198b15697838bffe037120ffff54681640f9" +
-                        "e11f80520801198b00697838a7f605940b7c1853091c00120a3c0853ed33452929311b1b0c5c1053" +
-                        "a80600116b691b1b0003221e0101221e4a351b1bed1f40b9c41e40bd8c351b1b4d208052293d0012" +
-                        "6b3d00122d00a072297d1c1b4a3d00126b7d0d1bcc11091fc28e422d4a7d1c1b8c3d0012e00314aa" +
-                        "887d1c1b6b1d08120a08091f2b0c081f4a7d1753",
-                    "a00300b409a841a93f010aeb40030054e8031faa2b0140f9a80000b4618940bd028940bd2020221e" +
-                        "4d000054e8030baa292100913f010aebe1feff54c80100b40205432d04102c1e2328221e2820201e" +
-                        "6308241e61cc221e0230371e0330271e2228221e2128231e4020201e2894201e4a0000549f12c417" +
-                        "e00308aac0035fd628805ff8c80000b4296440b93f0500716100005409f0b75209d90bb9056a0414" +
-                        "00d84bbd0820201ec502005408dc45f9680200b409a941a93f010aeb00020054e8031faa2b0140f9" +
-                        "a80000b4608940bd018940bd0020211e4d000054e8030baa292100913f010aebe1feff541fd80bb9" +
-                        "880000b4e00308aac0035fd61fd80bb9f91c9517",
-                ),
-            ),
-            x64 = listOf(
-                PotterEdit(0x02bb4d6b, "e870ccd501", "e8b03bc401"),
-                PotterEdit(0x02bb4dab, "e830ccd501", "e8703bc401"),
-                PotterEdit(0x02bb5228, "e8b3c7d501", "e8f336c401"),
-                PotterEdit(0x02bb5430, "e8abc5d501", "e8eb34c401"),
-                PotterEdit(0x02c53260, "e8cb87cc01", "e85657ba01"),
-                PotterEdit(0x02c4b156, "e855e6cc01", "e886d8ba01"),
-                PotterEdit(0x02c4823b, "0f95c3", "b30190"),
-                PotterEdit(0x02bb4828, "f30f100550afcdfe", "f30f10053042c401"),
-                PotterEdit(0x02bb48cb, "f30f1005adaecdfe", "f30f10058d41c401"),
-                PotterEdit(0x02bb4750, "f30f100d80b3cdfe", "f30f100d0c43c401"),
-                PotterEdit(
-                    0x047f8920,
-                    "100fb6d2c1eb1889cec1e60629ce8975a889c1c1e10629c1894dac89d0c1e00629d08945b089d8c1" +
-                        "e00629d88945b431c931c0eb2066662e0f1f840000000000488b459048ffc048034db8483b45980f" +
-                        "849b010000488945900f57c0f30f2ac0f30f5945d4f30f1145a431db48894d80eb1766666666662e" +
-                        "0f1f84000000000048ffc348395db874b7498b45104801c8440fb624034181fcff00000074e2498b" +
-                        "45284801c80fb63c03beff000000e83d6518000fb6c80fb6d489c6c1ee10400fb6f6c1e8188d0c49" +
-                        "c1e106034da80fb7c969c981800000c1e9178d1452c1e2060355ac0fb7d269d2818000008d3476c1" +
-                        "e6060375b00fb7f669f6818000008d0440c1e0060345b40fb7c0c1ea0f81e200ff0100c1ee0781e6" +
-                        "0000ff014469f8020101004181e7000000ff0f57c0f30f2ac34109cff30f5945d4488b4588f30f58" +
-                        "4014f30f1145d041",
-                    "4885ff0f84e7a0fefe488b4f18488b57204839d10f84d6a0fefe31c0488b314885c07411f30f108e" +
-                        "880000000f2e888800000076034889f04883c1084839d175db4885c00f84a6a0fefef30f105018f3" +
-                        "0f10581c0f57c9f30fc2cb01f30f58daf30f591dd40000000f28e10f55e20f54cb0f56ccf30f1015" +
-                        "b8000000f30f58d10f2ec20f8267a0fefef30f580da70000000f2ec80f8256a0fefec3488b46f848" +
-                        "85c00f8468301200837e64010f855e301200c780080c0000000080bfe94f3012000f57c00f2e8708" +
-                        "0c00000f866f4a37fe488b87e80b00004885c07448488b4818488b50204839d1743b31c0488b3148" +
-                        "85c07411f30f1086880000000f2e808800000076034889f04883c1084839d175dbc787080c000000" +
-                        "0000004885c00f841c4a37fec3c787080c000000000000e90c4a37fe0000c8c10000c8410000003f" +
-                        "0000004100004041",
-                ),
-            ),
-        )
+        if (skipSpells == true) {
+            editPotterLibraries(immediateSpellSkip)
+            editPotterLibraries(gradedSpellSkip)
+        }
+        if (easyCircle == true) editPotterLibraries(slowWideCircle)
+        if (skipSpells == true || easyCircle == true) editPotterLibraries(lessonCode)
+        if (showAnswers == true) editPotterLibraries(bestAnswerInGreen)
     }
 }
+
+// GestureCheckVC: showSkip no longer hides the button for graded traces, and a skipped one gets the best grade.
+private val gradedSpellSkip = PotterEdits(
+    arm64 = listOf(
+        PotterEdit(0x02ce5fc8, "0a066c94", "fe9b6794"),
+        PotterEdit(0x02cde64c, "cd1b6c94", "65ba6794"),
+        PotterEdit(0x02cdb8e8, "f7079f1a", "37008052"),
+    ),
+    x64 = listOf(
+        PotterEdit(0x02c53260, "e8cb87cc01", "e85657ba01"),
+        PotterEdit(0x02c4b156, "e855e6cc01", "e886d8ba01"),
+        PotterEdit(0x02c4823b, "0f95c3", "b30190"),
+    ),
+)
+
+// FocusVC: each half of the circle's movement takes 8 s instead of 1.75 s, its line is thicker, and the radius is graded
+// by code that accepts a wider range.
+private val slowWideCircle = PotterEdits(
+    arm64 = listOf(
+        PotterEdit(0x02c5709c, "b9196e94", "a9d76994"),
+        PotterEdit(0x02c570e0, "a8196e94", "98d76994"),
+        PotterEdit(0x02c57504, "9f186e94", "8fd66994"),
+        PotterEdit(0x02c57670, "44186e94", "34d66994"),
+        PotterEdit(0x02c5776c, "05186e94", "f5d56994"),
+        PotterEdit(0x02c56b78, "00902f1e", "0010241e"),
+        PotterEdit(0x02c56c20, "00902f1e", "0010241e"),
+        PotterEdit(0x02c56aa4, "0190221e", "0110251e"),
+    ),
+    x64 = listOf(
+        PotterEdit(0x02bb4d6b, "e870ccd501", "e8b03bc401"),
+        PotterEdit(0x02bb4dab, "e830ccd501", "e8703bc401"),
+        PotterEdit(0x02bb5228, "e8b3c7d501", "e8f336c401"),
+        PotterEdit(0x02bb5430, "e8abc5d501", "e8eb34c401"),
+        PotterEdit(0x02bb4828, "f30f100550afcdfe", "f30f10053042c401"),
+        PotterEdit(0x02bb48cb, "f30f1005adaecdfe", "f30f10058d41c401"),
+        PotterEdit(0x02bb4750, "f30f100d80b3cdfe", "f30f100d0c43c401"),
+    ),
+)
+
+// Used by the two groups above. Compiled from native/easy_lessons.c, it sits after the code of "Immediate spell skip" in
+// duDebugDrawTileCacheLayerRegions, a debug routine nothing refers to.
+private val lessonCode = PotterEdits(
+    arm64 = listOf(
+        PotterEdit(
+            0x046ccf40,
+            "f0031faa6f651a538801084b1b188052e82f00b9a801094b3c109052e82b00b9c8010a4bfa010b4b" +
+                "e81f00b906000014e8c340a93903178b100600911f0208ebe00a00540e02221ef8031faaf00b00f9" +
+                "0400001418070091ff0218eba0feff54680a40f90801198b15697838bffe037120ffff54681640f9" +
+                "e11f80520801198b00697838a7f605940b7c1853091c00120a3c0853ed33452929311b1b0c5c1053" +
+                "a80600116b691b1b0003221e0101221e4a351b1bed1f40b9c41e40bd8c351b1b4d208052293d0012" +
+                "6b3d00122d00a072297d1c1b4a3d00126b7d0d1bcc11091fc28e422d4a7d1c1b8c3d0012e00314aa" +
+                "887d1c1b6b1d08120a08091f2b0c081f4a7d1753",
+            "a00300b409a841a93f010aeb40030054e8031faa2b0140f9a80000b4618940bd028940bd2020221e" +
+                "4d000054e8030baa292100913f010aebe1feff54c80100b40205432d04102c1e2328221e2820201e" +
+                "6308241e61cc221e0230371e0330271e2228221e2128231e4020201e2894201e4a0000549f12c417" +
+                "e00308aac0035fd628805ff8c80000b4296440b93f0500716100005409f0b75209d90bb9056a0414" +
+                "00d84bbd0820201ec502005408dc45f9680200b409a941a93f010aeb00020054e8031faa2b0140f9" +
+                "a80000b4608940bd018940bd0020211e4d000054e8030baa292100913f010aebe1feff541fd80bb9" +
+                "880000b4e00308aac0035fd61fd80bb9f91c9517",
+        ),
+    ),
+    x64 = listOf(
+        PotterEdit(
+            0x047f8920,
+            "100fb6d2c1eb1889cec1e60629ce8975a889c1c1e10629c1894dac89d0c1e00629d08945b089d8c1" +
+                "e00629d88945b431c931c0eb2066662e0f1f840000000000488b459048ffc048034db8483b45980f" +
+                "849b010000488945900f57c0f30f2ac0f30f5945d4f30f1145a431db48894d80eb1766666666662e" +
+                "0f1f84000000000048ffc348395db874b7498b45104801c8440fb624034181fcff00000074e2498b" +
+                "45284801c80fb63c03beff000000e83d6518000fb6c80fb6d489c6c1ee10400fb6f6c1e8188d0c49" +
+                "c1e106034da80fb7c969c981800000c1e9178d1452c1e2060355ac0fb7d269d2818000008d3476c1" +
+                "e6060375b00fb7f669f6818000008d0440c1e0060345b40fb7c0c1ea0f81e200ff0100c1ee0781e6" +
+                "0000ff014469f8020101004181e7000000ff0f57c0f30f2ac34109cff30f5945d4488b4588f30f58" +
+                "4014f30f1145d041",
+            "4885ff0f84e7a0fefe488b4f18488b57204839d10f84d6a0fefe31c0488b314885c07411f30f108e" +
+                "880000000f2e888800000076034889f04883c1084839d175db4885c00f84a6a0fefef30f105018f3" +
+                "0f10581c0f57c9f30fc2cb01f30f58daf30f591dd40000000f28e10f55e20f54cb0f56ccf30f1015" +
+                "b8000000f30f58d10f2ec20f8267a0fefef30f580da70000000f2ec80f8256a0fefec3488b46f848" +
+                "85c00f8468301200837e64010f855e301200c780080c0000000080bfe94f3012000f57c00f2e8708" +
+                "0c00000f866f4a37fe488b87e80b00004885c07448488b4818488b50204839d1743b31c0488b3148" +
+                "85c07411f30f1086880000000f2e808800000076034889f04883c1084839d175dbc787080c000000" +
+                "0000004885c00f841c4a37fec3c787080c000000000000e90c4a37fe0000c8c10000c8410000003f" +
+                "0000004100004041",
+        ),
+    ),
+)
+
+// QuizVC and SocialEncounterView: the call that fills an answer also gives the best one the green background the game uses
+// for results. Compiled from native/show_answers.c, placed in dtNavMeshDataSwapEndian, which nothing refers to.
+private val bestAnswerInGreen = PotterEdits(
+    arm64 = listOf(
+        PotterEdit(0x038493b4, "0fd33d94", "97613a94"),
+        PotterEdit(0x03a1547c, "dda23694", "68313394"),
+        PotterEdit(
+            0x046e1a10,
+            "c92a8852c989a8721f01096bc1020054080440b91f1d00716102005411a043290dc044290e1840b9" +
+                "0805080b2106110b3f060071ca691b53af050d0b0b751e5329741e530ca04529ab0700543f040071" +
+                "31c49f1a3f200071aa000054e1031faa2d000014e0031f2ac0035fd63f8000716a000054e1031faa" +
+                "1800001421667b9202900291e30301aa440001d14400404c638000f18000404c701ca34e511ca24e" +
+                "321ca14e131ca04ee01ca74ec11ca64ea21ca54e831ca44e9000004c4000004c4200029121feff54" +
+                "3f0011eb800300543f067df200020054e30301aa216e7d920208038b630001cb429001914000400c" +
+                "632000b16440601e4540601e2640601e0740601e44009f0c21ffff543f0011eb600100540208018b" +
+                "310201cb42900191400040bd310600f100a4082f0008600e0018000e40809f0d41ffff541006100b" +
+                "ef751e53297d4093df0500716b0200542e01008bed031faace050291c071de3cc1715ffcad050091" +
+                "d1014039c1f15f380018204e2118200ed1f11f38c0719e3cc1711ffcc1050238111880b9bf0111eb" +
+                "6bfeff540d2440b90e761e5390751e534c7d40936a7d4093bf050071ab0100548d010a8b3101008b" +
+                "eb031faaad01118bad910191a00140fd6b0500910008202ea0c500fc112480b97f0111eb4bffff54" +
+                "0d2840b9eb7d4093bf050071ab0200548f010b8b5101098bed031faaef01118bef01008bef9d0191" +
+                "f1014039e1d15f38ad050091e2f15f38f1d11f38f1e15f38e1010039e2e11f38f1f11f38ef110091" +
+                "112880b93106118bbf0111eb6bfeff540f3040b9ce7d40930d7e4093ff050071cb03005490010e8b" +
+                "71010a8b21010d8b1002118b3100008bef031faa1002118b10920191000e40bd012240fcef050091" +
+                "110640390102403900a4082f2118200e11020039112e403901060039012a40390008600e112a0039" +
+                "012200fc012e00390018000e000e00bd10420091113080b9ff0111eb8bfdff540f3440b9ff050071" +
+                "6b040054086d1c53cb010b8b4901",
+            "e30315aae40314aa04000014e30314aae4031caa46000014fe57bea9f44f01a9f40304aaf50303aa" +
+                "f30300aa6d710394a84a42f9a94e42f9290108cb9f0e89eb62000054087974f8880000b4f44f41a9" +
+                "fe57c2a8c0035fd6e00313aaf44f41a9fe57c2a801000014ffc301d11f2003d501120010fe2b00f9" +
+                "f44f06a9f40300aa76000094f30300aa0100009021283391e00314aa71000094330400b4f40300aa" +
+                "e00300b409000090e8031faa202dc33d1f2003d569100070e92300f9e9030091e00f803d3f6928f8" +
+                "082100911fc100f1a1ffff54680240f9e1c30091e2030091e00313aaa3008052e4031f2a082d43f9" +
+                "00013fd6680240f9e00313aa2100805208ad40f900013fd6880240f9e00314aae1031f2a08ad40f9" +
+                "00013fd6f44f46a9fe2b40f9ffc30191c0035fd6e80f1dfcfe0700f9f65701a9f60304aaf44f02a9" +
+                "f30303aaf40300aa2671039475da45f9150400b4a88240f9c80300b4e00316aa919b8d9760030037" +
+                "e00315aae10316aa1d00009476e645f968ea45f9df0208ebc00100540840201ec00240f9869b8d97" +
+                "c0000037c10240f9e00315aa120000940020281e6c01005468ea45f9d6220091df0208eba1feff54" +
+                "e00314aaf44f42a9f65741a9fe0740f9e80743fca7ffff17f44f42a9fe0740f9f65741a9e80743fc" +
+                "c0035fd6e923bd6d080040f9028040f9fe5701a9f44f02a9f30300aaf40301aa084140f900013fd6" +
+                "00000090002433910840201efce6ab97004044f98122019199617697f503002a81220191e00313aa" +
+                "953f8e97a802004b0901221ecd008e97000040bdf44f42a9fe5741a92021001fe923c36cc0035fd6" +
+                "ffc300d109028052e8031faafe1300f9e9230039e92300912a6868382b01088b080500911f2500f1" +
+                "6a05003961ffff54e1230091e2031faa031e7197fe1340f9ffc30091c0035fd62100000000000000" +
+                "1a000000000000006267526573756c74000062674163746976650068705f627574746f6e5f63686f" +
+                "6963655f677265656e2e706e6700",
+        ),
+    ),
+    x64 = listOf(
+        PotterEdit(0x0386606d, "e85ec20801", "e8cecafa00"),
+        PotterEdit(0x03a558d5, "e8f6c9e900", "e871d2db00"),
+        PotterEdit(
+            0x04812b40,
+            "813f56414e447562837f0407755c554157415653448b4f188b5f1c8d049d000000008d1440448b5f" +
+                "2041c1e302448b5724468d0495000000008b77288b472c8b4f3085db0f8ebf0000008d2c5b83fd02" +
+                "41be01000000440f4df54489f383e30383fd047d084531ffeb6231c0c34181e6fcffff7f4531ff66" +
+                "0f6e0551e9f8fc9066420f6e4cbf64660f3800c866420f6e54bf6c660f3800d066420f6e5cbf7066" +
+                "0f3800d8660f62d366420f6e5cbf68660f3800d8660f62cb660f6ccaf3420f7f4cbf644983c7044d" +
+                "39fe75b44885db74384e8d34bf4983c6644531ff660f6e05ece8f8fc6666662e0f1f840000000000" +
+                "66430f6e0cbe660f3800c866430f7e0cbe49ffc74c39fb75e7c1e6024489cbc1e305478d1c5b4863" +
+                "d24585c97e5e4c8d0c3a4981c1810000004531d2660f6f056ccff8fcf30f7e0d74f0f8fc0f1f4000" +
+                "f3410f6f51e7660f3800d0f3410f7f51e7f3410f7e51f7660f3800d166410fd651f76641c141ff08" +
+                "49ffc24c6377184983c1204d39f27cc8448b5724438d2c404c63c34d63cb4585d27e444f8d140849" +
+                "01d24901fa4983c2644531dbf30f7e054cd1f8fc6666662e0f1f840000000000f3410f7e0a660f38" +
+                "00c866410fd60a49ffc348635f244983c20c4939db7ce1448d1476c1e0024863f5837f28007e4c4d" +
+                "8d1c104901f34d01cb4901fb4983c36731db66666666662e0f1f840000000000410fb66c9bfd450f" +
+                "b6349b4588749bfd41882c9b6641c1449bfe0848ffc34c6377284f8d34764c39f37cd54d63da4c63" +
+                "d0837f30007e6f4b8d04184801f0498d1c114c01d34801c3488d041f4883c07031dbf30f7e0556ef" +
+                "f8fc660f6e0d6ee7f8fc66666666662e0f1f84000000000066c140f408f30f7e50f6660f3800d066" +
+                "0fd650f666c140fe08660f",
+            "4c89e14d89f8e915000000488b8d98fdffff4c8b8590fdffffe9ef000000cccc41574156534d89c6" +
+                "4989cf4889fbe85df70d00498b8790040000498b8f980400004829c148c1f9034c39f176074a833c" +
+                "f00074065b415e415fc34889df5b415e415feb004156534883ec484989fe488d35df010000e8ae01" +
+                "00004889c3488d35da0100004c89f7e89c0100004885db74744989c64885c0746c48c70424210000" +
+                "0048c74424081a000000488d05bf010000488944241031c048c744c4180000000048ffc04883f806" +
+                "75ee488b034889e6488d5424184889dfb9050000004531c0ff9058060000488b034889dfbe010000" +
+                "00ff9058010000498b064c89f731f6ff90580100004883c4485b415ec341574156415453504d89c4" +
+                "4889cb4989fee86df60d004c8bbbc00b00004d85ff745d4983bf000100000074534c89e7e8ffb016" +
+                "fea80175474c89ff4c89e6e85b000000f30f114424044c8ba3d80b00004c3ba3e00b00007432498b" +
+                "3c24e8d1b016fea8017513498b34244c89ffe82c0000000f2e44240477064983c408ebd14883c408" +
+                "5b415c415e415fc34c89f74883c4085b415c415e415fe9b9feffff554156534883ec104889f34989" +
+                "fe488b07488b9700010000ff9080000000f30f1144240c488d3d87000000e8b56697fe488bb88008" +
+                "00004883c3484889dee8c2ccb2fd89c54c89f74889dee8458419fe29c50f57c0f30f2ac5f30f1144" +
+                "2408e8f16b18fef30f10442408f30f5900f30f5844240c4883c4105b415e5dc34883ec18c6042410" +
+                "b8010000008a4c06ff880c0448ffc04883f80a75f04889e631d2e851739cfd4883c418c362675265" +
+                "73756c740000626741637469766500cccccccccccccccccc68705f627574746f6e5f63686f696365" +
+                "5f677265656e2e706e6700",
+        ),
+    ),
+)
