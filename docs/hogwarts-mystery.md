@@ -217,11 +217,13 @@ The three routines were emulated with Unicorn on ARM64 and x86-64: 1,600 random 
 
 After each star, `ScenarioHudView::showActivityCompleteRewards` opens an `ActivityRewardVC` with three rewards. The chosen one is appended to the granted `Reward` in `InteractionActionState::afterCompleteScript`. The patch scales that appended copy with the game's own `RewardInfo::multiplyRewardsUniform`, so the anti-tamper copies of each value stay consistent and the shared reward definition is never modified. The amounts on the three buttons are scaled the same way, on a temporary copy. All currencies are scaled, gems (`CURRENCY_PREMIUM`) included, since v1.6.0. The mailbox, creature, season and friendship screens that share the controller are left alone.
 
-The `multiplier` option accepts a whole number from 1 to 1000 (default 10) and is written as the last four bytes of the added code.
+The `multiplier` option accepts a whole number from 1 (default 10) and is written as the last four bytes of the added code. The patch sets no upper limit; the option itself stops at 2147483647. Two of the game's reward fields are 32-bit integers. When amount x multiplier exceeds 2147483647 in them, ARM64 stops at that value, while x86-64 overflows and fails the game's own memory check. Amounts above about 16 million can also be rounded, because the game multiplies with single-precision floats.
 
 The added code is `native/star_rewards.c`. It replaces the start of `duDebugDrawTileCachePolyMesh`, which has no reference in either library. `native/compiler_star_rewards.py` recompiles it and updates the patch.
 
-The v1.5.0 code, which kept gems at their original amount, was emulated with Unicorn inside the complete library, on ARM64 and x86-64: 360 random cases each before patching and for each of the multipliers 1, 2, 7, 10, 333, 999 and 1000. All matched. The code was recompiled for v1.6.0 and these emulations were not repeated. The repository owner reports that v1.6.0 works. The server's long-term reaction to larger amounts is unknown.
+The v1.5.0 code, which kept gems at their original amount, was emulated with Unicorn inside the complete library, on ARM64 and x86-64: 360 random cases each before patching and for each of the multipliers 1, 2, 7, 10, 333, 999 and 1000. All matched. The code was recompiled for v1.6.0. The repository owner reports that v1.6.0 works. The server's long-term reaction to larger amounts is unknown.
+
+The v1.6.0 code, which also multiplies gems, was later emulated the same way: 360 cases per architecture before patching and for each of the multipliers 1, 10, 1000, 100000 and 5000000. All matched. With 2147483647 the overflow described above appears.
 
 ## Unlimited timer toffees
 
@@ -229,11 +231,19 @@ The three toffees share one inventory type, `HPPlayer::INV_TYPE_BOOSTER_TIMERTOF
 
 `HPPlayer::spend` takes items through `HPPlayer::removeInventory`. For that type, and only when the player owns enough, the patch asks `Player::removeInventory` for zero items: the game gets its normal success result and the stock does not move. Other items are removed as before.
 
-`TimerSkipVC`, `CreatureExpeditionTimerSkipVC` and `TimerToffeeAddTimeVC` first top up each toffee to the `minimum` option, with the game's own `HPPlayer::addInventory`, marked as not bought. The option accepts a whole number from 0 to 100 (default 1; 0 adds none) and is written as the last four bytes of the added code. A larger stock is never reduced. The skip screen limits the number used at once to the number owned.
+`TimerSkipVC`, `CreatureExpeditionTimerSkipVC` and `TimerToffeeAddTimeVC` first top up each toffee to the `minimum` option, with the game's own `HPPlayer::addInventory`, marked as not bought. The option accepts a whole number from 0 (default 1; 0 adds none), with no upper limit other than 2147483647, and is written as the last four bytes of the added code. A larger stock is never reduced. The skip screen limits the number used at once to the number owned.
 
 The added code is `native/timer_toffees.c`. It replaces the start of `duDebugDrawNavMeshPortals`, which has no reference in either library.
 
-The four modified call sites were emulated with Unicorn inside the complete library, on ARM64 and x86-64: 240 cases each before patching and 400 for each of the minimums 0, 1, 2, 10, 99 and 100, covering repeated use, other item types, and every screen with empty and non-empty stocks. All matched. It has not been run in the game, and the server's reaction is unknown.
+The four modified call sites were emulated with Unicorn inside the complete library, on ARM64 and x86-64: 240 cases each before patching and 400 for each of the minimums 0, 1, 2, 10, 99, 100, 1000 and 2147483647, covering repeated use, other item types, and every screen with empty and non-empty stocks. All matched. It has not been run in the game, and the server's reaction is unknown.
+
+## Maximum energy
+
+`EnergyPool::calculateNewMax` is the only routine that writes the maximum (`EnergyPool+0x40`). It adds the permanent bonuses and the active boosters to the base maximum. The patch replaces its start with `native/max_energy.S`, which stores the `maximum` option in the same checked form (value, value ^ key, random key). The base maximum, the bonuses and the current energy are not modified, so removing the patch brings the original maximum back. Bonuses and boosters no longer change the maximum.
+
+The option accepts a whole number from 1 (default 100). "No limit" is 2147483647. Energy above the maximum is kept but does not regenerate. Regeneration speed is unchanged. Level-ups and refills fill the energy to the maximum, so a very large maximum also gives that much energy at the next level-up.
+
+Emulated with Unicorn inside the complete library, on ARM64 and x86-64, original and patched: 200 random cases each for the maximums 1, 50, 500, 1000000 and 2147483647, checking the full state, percentage, time until full, energy gains and refills. All matched. It has not been run in the game, and the server's reaction is unknown.
 
 ## Save export and import
 
