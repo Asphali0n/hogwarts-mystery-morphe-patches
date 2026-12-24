@@ -43,6 +43,7 @@ All patches are opt-in.
 | Change character gender | Switches your character to female or male when the game loads. The look is replaced by a random starter look. |
 | No page consumption | Keeps your pages when you replay a Memory Book event or exchange pages for notebooks. Events can be started at any balance. |
 | Immediate spell skip | Shows the skip button as soon as a spell has to be traced. Graded traces, where the game never offers it, are unchanged. |
+| Easier lesson minigames | Graded spell traces get the skip button, and skipping gives the best grade. The Focus circle is about 4.5 times slower and its target much wider. Includes "Immediate spell skip". |
 | Save export and import | Lets the companion app HM Sauvegarde export the game's account to a file and import it back, without root. |
 
 <!-- PATCHES_START -->
@@ -55,7 +56,7 @@ All patches are opt-in.
 
 ## Status and warnings
 
-- **In-game use on 7.4.2:** the repository owner plays with the 12 patches of v1.6.0 enabled. "Unlimited timer toffees", "Maximum energy", "Change character gender", "No page consumption" and "Immediate spell skip" are newer and have not been recorded as run in the game. This is regular use on one setup, not a separate test of each patch. Most patches were ported from the 7.3.4 patches, which the original author tested on an emulator. The port was checked statically and in emulation: see [docs/hogwarts-mystery.md](docs/hogwarts-mystery.md), section "7.4.2 port".
+- **In-game use on 7.4.2:** the repository owner plays with the 12 patches of v1.6.0 enabled. "Unlimited timer toffees", "Maximum energy", "Change character gender", "No page consumption", "Immediate spell skip" and "Easier lesson minigames" are newer and have not been recorded as run in the game. This is regular use on one setup, not a separate test of each patch. Most patches were ported from the 7.3.4 patches, which the original author tested on an emulator. The port was checked statically and in emulation: see [docs/hogwarts-mystery.md](docs/hogwarts-mystery.md), section "7.4.2 port".
 - **Your save:** the patched app has a different signature, so the official app must be uninstalled first. Link your save to a Google or Facebook account beforehand. Test on a disposable device or emulator first.
 - **Your account:** modifying the game client most likely breaks Jam City's terms of service and may lead to sanctions. Use at your own risk.
 - The two hidden starter offers are identified by campaign IDs that come from the server. They may no longer be served.

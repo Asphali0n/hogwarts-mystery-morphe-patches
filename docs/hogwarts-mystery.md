@@ -269,9 +269,21 @@ The added code replaces the start of `duDebugDrawTileCacheLayerAreas`, which has
 
 Setting the countdown to zero would be unsafe: the button would appear during the introduction, before the tracing area (`GestureCheckVC+0x158`) exists, and `onGesturePassed` raises an error without it. The patch calls `showSkip(true)` from `onPreEventsFinished` instead, right after the area is created, for every gesture of a sequence. The countdown no longer shows the button, so it cannot come back after a skip. The added code, `native/spell_skip.c`, replaces the start of `duDebugDrawTileCacheLayerRegions`, which has no reference in either library.
 
-`showSkip` keeps the button hidden for graded traces (gesture type 1). The patch does not change that.
+`showSkip` keeps the button hidden for graded traces (gesture type 1). This patch does not change that; "Easier lesson minigames" does.
 
 Emulated with Unicorn inside the complete library, on ARM64 and x86-64, original and patched: 360 cases each, covering the three gesture types, a missing tracing area, the countdown, and a tap on the button through the game's own handler. All matched. The view and the button were stand-ins. It has not been run in the game.
+
+## Easier lesson minigames
+
+**Graded traces.** `showSkip` combines its argument with "the gesture type is not 1". That condition is now always true. The layout of graded traces, `hp_qte_action.json`, already contains the button. The patch depends on "Immediate spell skip", which shows it at the right time.
+
+The grade comes from `FingerLingerNode::getFinalGrade`, called by `onGesturePassed`: the distance from the path selects a grade in a `QTEGradeSet`. The handler of the button now marks the trace as skipped (a negative distance, which cannot occur otherwise), and the grade with the most points is returned for it. The mark is then cleared. A trace drawn by hand keeps the grade it earned.
+
+**Focus circle.** `FocusVC::startAnimation` moves the radius between 20 and 110 in 1.75 s each way. The patch uses 8 s, and a line of 12 instead of 5. `FocusVC` looks the radius up in its `QTEGradeSet` for the green ring and for the tap. Those calls now accept any radius within 25 of the middle of the best grade's range; outside it, the game's own result applies. The ranges are sent by the server, so the actual gain depends on them. The target ring drawn on screen keeps its size: it turns green over the wider range. `FocusVC` has no time limit of its own. Dates and festivals use the same screen and are affected too.
+
+The added code, `native/easy_lessons.c`, sits 0x100 bytes into `duDebugDrawTileCacheLayerRegions`, after that of "Immediate spell skip".
+
+Emulated with Unicorn inside the complete library, on ARM64 and x86-64, original and patched: 603 cases each, covering the circle's grade with random ranges, the two durations and the line, the three gesture types, a tap on the button through the game's own handler, and grades of traces drawn by hand. All matched. The grade ranges, the view and the button were stand-ins. It has not been run in the game.
 
 ## Save export and import
 
