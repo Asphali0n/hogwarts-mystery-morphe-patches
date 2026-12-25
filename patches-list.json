@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.17.0",
+  "version": "1.17.1",
   "patches": [
     {
       "name": "Change character gender",
@@ -24,7 +24,7 @@
                 "ARM64_V8A": 7040200,
                 "X86_64": 7040200
               },
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": null,
               "description": "Requires the original 7.4.2 APKM and an ARM64 or x86_64 device."
             }
@@ -68,7 +68,7 @@
                 "ARM64_V8A": 7040200,
                 "X86_64": 7040200
               },
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": null,
               "description": "Requires the original 7.4.2 APKM and an ARM64 or x86_64 device."
             }
@@ -163,7 +163,7 @@
                 "ARM64_V8A": 7040200,
                 "X86_64": 7040200
               },
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": null,
               "description": "Requires the original 7.4.2 APKM and an ARM64 or x86_64 device."
             }
@@ -194,7 +194,7 @@
                 "ARM64_V8A": 7040200,
                 "X86_64": 7040200
               },
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": null,
               "description": "Requires the original 7.4.2 APKM and an ARM64 or x86_64 device."
             }
@@ -225,7 +225,7 @@
                 "ARM64_V8A": 7040200,
                 "X86_64": 7040200
               },
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": null,
               "description": "Requires the original 7.4.2 APKM and an ARM64 or x86_64 device."
             }
@@ -270,7 +270,7 @@
                 "ARM64_V8A": 7040200,
                 "X86_64": 7040200
               },
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": null,
               "description": "Requires the original 7.4.2 APKM and an ARM64 or x86_64 device."
             }
@@ -301,7 +301,7 @@
                 "ARM64_V8A": 7040200,
                 "X86_64": 7040200
               },
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": null,
               "description": "Requires the original 7.4.2 APKM and an ARM64 or x86_64 device."
             }
@@ -344,7 +344,7 @@
                 "ARM64_V8A": 7040200,
                 "X86_64": 7040200
               },
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": null,
               "description": "Requires the original 7.4.2 APKM and an ARM64 or x86_64 device."
             }
@@ -375,7 +375,7 @@
                 "ARM64_V8A": 7040200,
                 "X86_64": 7040200
               },
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": null,
               "description": "Requires the original 7.4.2 APKM and an ARM64 or x86_64 device."
             }
@@ -406,7 +406,7 @@
                 "ARM64_V8A": 7040200,
                 "X86_64": 7040200
               },
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": null,
               "description": "Requires the original 7.4.2 APKM and an ARM64 or x86_64 device."
             }
@@ -437,7 +437,7 @@
                 "ARM64_V8A": 7040200,
                 "X86_64": 7040200
               },
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": null,
               "description": "Requires the original 7.4.2 APKM and an ARM64 or x86_64 device."
             }
@@ -480,7 +480,7 @@
                 "ARM64_V8A": 7040200,
                 "X86_64": 7040200
               },
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": null,
               "description": "Requires the original 7.4.2 APKM and an ARM64 or x86_64 device."
             }
@@ -524,7 +524,7 @@
                 "ARM64_V8A": 7040200,
                 "X86_64": 7040200
               },
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": null,
               "description": "Requires the original 7.4.2 APKM and an ARM64 or x86_64 device."
             }
@@ -555,7 +555,7 @@
                 "ARM64_V8A": 7040200,
                 "X86_64": 7040200
               },
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": null,
               "description": "Requires the original 7.4.2 APKM and an ARM64 or x86_64 device."
             }
@@ -586,7 +586,7 @@
                 "ARM64_V8A": 7040200,
                 "X86_64": 7040200
               },
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": null,
               "description": "Requires the original 7.4.2 APKM and an ARM64 or x86_64 device."
             }
@@ -645,7 +645,7 @@
                 "ARM64_V8A": 7040200,
                 "X86_64": 7040200
               },
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": null,
               "description": "Requires the original 7.4.2 APKM and an ARM64 or x86_64 device."
             }
@@ -676,7 +676,7 @@
                 "ARM64_V8A": 7040200,
                 "X86_64": 7040200
               },
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": null,
               "description": "Requires the original 7.4.2 APKM and an ARM64 or x86_64 device."
             }
@@ -717,7 +717,7 @@
                 "ARM64_V8A": 7040200,
                 "X86_64": 7040200
               },
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": null,
               "description": "Requires the original 7.4.2 APKM and an ARM64 or x86_64 device."
             }

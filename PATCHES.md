@@ -1,12 +1,12 @@
 # Patches
 
-> Generated from `patches-list.json` - **v1.17.0** (`main`) - **19 patches** across **1 app** - back to [README](README.md)
+> Generated from `patches-list.json` - **v1.17.1** (`main`) - **19 patches** across **1 app** - back to [README](README.md)
 
 ---
 
 ## Harry Potter: Hogwarts Mystery (com.tinyco.potter)
 
-**Supported versions:** `experimental 7.4.2`
+**Supported versions:** `7.4.2`
 
 | Patch | Details |
 |---|---|

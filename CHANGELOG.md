@@ -1,3 +1,9 @@
+## [1.17.1](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.17.0...v1.17.1) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* Mark 7.4.2 as a supported version instead of an experimental one ([6418d92](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/commit/6418d92c9c43a2c542dc8af13b913445eda784e7))
+
 ## [1.17.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.16.2...v1.17.0) (2026-12-25)
 
 ### ✨ New Features
