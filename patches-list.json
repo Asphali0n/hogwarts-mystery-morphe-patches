@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.16.2",
+  "version": "1.17.0",
   "patches": [
     {
       "name": "Change character gender",
@@ -278,6 +278,49 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Friendship experience multiplier",
+      "description": "Experimental. Multiplies the friendship experience you earn with characters by a whole number you choose. Romance experience is not changed.",
+      "default": false,
+      "dependencies": [
+        "RawResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinyco.potter",
+          "name": "Harry Potter: Hogwarts Mystery",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#709CA0",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "7.4.2",
+              "versionCodes": {
+                "ARM64_V8A": 7040200,
+                "X86_64": 7040200
+              },
+              "isExperimental": true,
+              "minSdk": null,
+              "description": "Requires the original 7.4.2 APKM and an ARM64 or x86_64 device."
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "multiplier",
+          "title": "Multiplier",
+          "description": "Whole number from 1. With 10, 5 points become 50. One gain stops at the maximum level or, after it, at one friendship reward. \"No limit\" gets there every time. 1 keeps the original experience.",
+          "required": true,
+          "type": "kotlin.Int",
+          "default": 10,
+          "values": {
+            "No limit": 2147483647
+          }
+        }
+      ]
     },
     {
       "name": "Full health in duels",

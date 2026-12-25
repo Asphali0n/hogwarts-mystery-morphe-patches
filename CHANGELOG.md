@@ -1,3 +1,9 @@
+## [1.17.0](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.16.2...v1.17.0) (2026-12-25)
+
+### ✨ New Features
+
+* Add Friendship experience multiplier ([f833a11](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/commit/f833a11417860840f32069e13a14c0dbfb3e64e6))
+
 ## [1.16.2](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.16.1...v1.16.2) (2026-12-25)
 
 ### 🐛 Bug Fixes
