@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.16.1",
+  "version": "1.16.2",
   "patches": [
     {
       "name": "Change character gender",
@@ -88,7 +88,7 @@
         {
           "key": "easyCircle",
           "title": "Slow circle, wide target",
-          "description": "The Focus circle is about 4.5 times slower. Its target is a wide green band: tap while the moving line is inside it.",
+          "description": "The Focus circle is about 4.5 times slower and its outer dotted circle much larger. Tap while the moving line is between the two dotted circles.",
           "required": true,
           "type": "kotlin.Boolean",
           "default": true,

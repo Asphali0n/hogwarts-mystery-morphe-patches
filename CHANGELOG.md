@@ -1,3 +1,9 @@
+## [1.16.2](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.16.1...v1.16.2) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* Widen the Focus circle's success zone outwards ([79934db](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/commit/79934db1fee53c5fa1b31d7a2ef2153c8ab09edc))
+
 ## [1.16.1](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.16.0...v1.16.1) (2026-12-24)
 
 ### 🐛 Bug Fixes

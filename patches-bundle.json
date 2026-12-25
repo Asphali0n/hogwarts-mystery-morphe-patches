@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-24T22:54:55",
-  "description": "## [1.16.1](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.16.0...v1.16.1) (2026-12-24)\n\n### 🐛 Bug Fixes\n\n* Draw the Focus circle's wide target instead of thickening the moving line ([4bb743a](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/commit/4bb743a5cd7e3db051fcfcb3324897a9144a369c))",
-  "download_url": "https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/releases/download/v1.16.1/patches-1.16.1.mpp",
+  "created_at": "2026-12-25T00:19:09",
+  "description": "## [1.16.2](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/compare/v1.16.1...v1.16.2) (2026-12-25)\n\n### 🐛 Bug Fixes\n\n* Widen the Focus circle's success zone outwards ([79934db](https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/commit/79934db1fee53c5fa1b31d7a2ef2153c8ab09edc))",
+  "download_url": "https://github.com/Asphali0n/hogwarts-mystery-morphe-patches/releases/download/v1.16.2/patches-1.16.2.mpp",
   "signature_download_url": "",
-  "version": "1.16.1"
+  "version": "1.16.2"
 }
