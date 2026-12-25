@@ -1,10 +1,10 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.17.1",
+  "version": "1.18.0",
   "patches": [
     {
-      "name": "Change character gender",
-      "description": "Experimental. Switches your character to the gender you choose when the game loads. The look is replaced by a random starter look, which you can edit in the wardrobe.",
+      "name": "Change character",
+      "description": "Experimental. Changes your character's gender and house when the game loads. Nothing changes until you choose a value in the options. The Animagus form cannot be changed yet.",
       "default": false,
       "dependencies": [
         "RawResourcePatch"
@@ -35,14 +35,39 @@
         {
           "key": "gender",
           "title": "Gender",
-          "description": "Nothing changes if your character already has this gender.",
+          "description": "The look is replaced by a random starter look, which you can edit in the wardrobe.",
           "required": true,
           "type": "kotlin.String",
-          "default": "female",
+          "default": "unchanged",
           "values": {
+            "Unchanged": "unchanged",
             "Female": "female",
             "Male": "male"
           }
+        },
+        {
+          "key": "house",
+          "title": "House",
+          "description": "House to join. The game waits, and tells you why, while an activity or a quest that depends on your house is in progress.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "unchanged",
+          "values": {
+            "Unchanged": "unchanged",
+            "Gryffindor": "gryffindor",
+            "Hufflepuff": "hufflepuff",
+            "Ravenclaw": "ravenclaw",
+            "Slytherin": "slytherin"
+          }
+        },
+        {
+          "key": "copyAnimagusChoices",
+          "title": "Copy Animagus choices",
+          "description": "Preparation for changing the Animagus form. At each launch, copies the identifiers of the Animagus quest choices in your save to the clipboard.",
+          "required": true,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
         }
       ]
     },
