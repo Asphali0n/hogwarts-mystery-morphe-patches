@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` - **v1.18.0** (`main`) - **19 patches** across **1 app** - back to [README](README.md)
+> Generated from `patches-list.json` - **v1.19.0** (`main`) - **19 patches** across **1 app** - back to [README](README.md)
 
 ---
 
@@ -16,7 +16,7 @@
 | **Faster dialogue text** | Reveals dialogue text at 100 characters per second. Dialogue choices and manual advancement remain available. |
 | **Faster interaction fades** | Speeds up the brief pause and fade in the action-button completion animation.<br><sub>Options: Interaction fade speed</sub> |
 | **Faster lesson feedback** | Shortens the pauses after focus minigames and lesson banners while keeping earned grades and lesson progress. |
-| **Friendship experience multiplier** | Experimental. Multiplies the friendship experience you earn with characters by a whole number you choose. Romance experience is not changed.<br><sub>Options: Multiplier</sub> |
+| **Friendship and romance experience multiplier** | Experimental. Multiplies the friendship and romance experience you earn with characters. Each has its own whole number.<br><sub>Options: Friendship multiplier, Romance multiplier</sub> |
 | **Full health in duels** | Keeps your health at its maximum during duels and other turn-based fights. Your opponent still loses health normally. |
 | **Hide automatic paid greeting** | Hides the paid greeting and two verified automatic starter offers. The shop and manually opened offers remain available. |
 | **Immediate spell skip** | Experimental. Shows the game's skip button as soon as a spell has to be traced, without the usual wait. Skipping counts as a successful trace. |
