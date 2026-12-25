@@ -279,9 +279,13 @@ Seven settings, all on by default: `skipSpells`, `easyCircle`, `wideGreenZone`, 
 
 **Graded traces.** `showSkip` combines its argument with "the gesture type is not 1". That condition is now always true. The layout of graded traces, `hp_qte_action.json`, already contains the button. This part also makes the edits of "Immediate spell skip", which show it at the right time. Both patches can be selected together.
 
-The grade comes from `FingerLingerNode::getFinalGrade`, called by `onGesturePassed`: the distance from the path selects a grade in a `QTEGradeSet`. The handler of the button now marks the trace as skipped (a negative distance, which cannot occur otherwise), and the grade with the most points is returned for it. The mark is then cleared. A trace drawn by hand keeps the grade it earned.
+The grade comes from `FingerLingerNode::getFinalGrade`, called by `onGesturePassed`: the distance from the path selects a grade in a `QTEGradeSet`. The handler of the button now marks the trace as skipped (a negative distance, which cannot occur otherwise), and its distance is then set to 0, that of a perfect trace. A trace drawn by hand keeps the grade it earned.
 
-**Focus circle.** `FocusVC::startAnimation` moves the radius between 20 and 110 in 1.75 s each way. The patch uses 8 s. The moving line keeps its size. `FocusVC` looks the radius up in its `QTEGradeSet` for the green ring and for the tap. Those calls now accept any radius within 25 of the middle of the best grade's range; outside it, the game's own result applies. The ranges are sent by the server, so the actual gain depends on them. The accepted range is drawn as a translucent green band, 50 wide, under the moving line (`native/circle_target.c`, called where the game creates that line). The dotted ring keeps its size and still turns green over the same range. `FocusVC` has no time limit of its own. Dates and festivals use the same screen and are affected too.
+**Focus circle.** `FocusVC::startAnimation` moves the radius between 20 and 110 in 1.75 s each way. The patch uses 8 s. The moving line keeps its size. `FocusVC` looks the radius up in its `QTEGradeSet`, and the tap succeeds when the grade it gets is marked `inTheZone`. On screen that zone is the space between two dotted circles, at 43.75 and 56.5. The patch keeps the inner one, draws the outer one at 100, and gives every radius from the start of the zone to 105 the zone's grade: at 105 the line still touches the outer circle. Below and above, the game's own result applies. The start of the zone is sent by the server.
+
+Both dotted circles are in one image, `hp_focus_ring`, which other screens use. So the patch hides that image, the two colored fills and the dark disc behind them, and draws the target itself, where the game creates the moving line: two dotted circles made with `DrawNode::drawSegment`, and the space between them as a green `CircleNode`, dim at rest and brighter while a tap would succeed. After a tap the space turns green or red. If the server sends no `inTheZone` grade, nothing is hidden, drawn or widened.
+
+`FocusVC` has no time limit of its own. Dates and festivals use the same screen and are affected too. The code, `native/circle_target.c`, replaces the start of `btConeTwistConstraint::calcAngleInfo`, which has no reference in either library.
 
 **Tapping bar.** In `FastTapVC` each tap pushes the cursor up and it falls back between taps. The round is won when the cursor stays between `regionBottom` and `regionTop` for `timeRequired` seconds in a row, before `timeAllotted` runs out. The server sends these values. `onViewLoaded` draws the green zone from the same two limits. The patch changes them at the start of `onViewLoaded`, through the first `setBarDirection` call: the bottom becomes 0.15 at most, and the top 1, which the cursor cannot pass. The cursor starts at 0, so a player who does not tap still loses. The times and the strength of a tap are unchanged. The added code is `native/wide_green_zone.c`, 0x260 bytes into `duDebugDrawTileCacheLayerRegions`.
 
@@ -293,7 +297,7 @@ Emulated on both architectures with the game's own `onTap` and `passTime`: 24 ma
 
 **Quidditch targets.** `DragFocusVC` is used in matches, dates and festivals. Its rules change as follows:
 
-- The grade depended on the size of the shrinking ring at the moment of the hit. Any hit now gets the grade with the most points, and the ring stays green.
+- The grade depended on the size of the shrinking ring at the moment of the hit. Any hit now gets the best grade of those marked `inTheZone`, and the ring stays green.
 - The finger reaches targets from twice as far (`isLinkOverlappingTarget`).
 - Barriers around targets and Bludgers are ignored, and targets with an order can be hit in any order.
 - As a keeper, being in front of the goal before the ball used to be a miss. The contact now waits for the ball.
@@ -307,9 +311,11 @@ Both screens use the same layout for an answer, `hp_social_option_cell_v2.json`.
 
 Not marked: story dialogue, including questions a teacher asks in it. Those answers only lead to another line of dialogue, and any reward is in scripts sent by the server. During a date, an answer without a minigame always counts as a success, so there is nothing to mark.
 
-The code of the first two parts, `native/easy_lessons.c`, sits 0x100 bytes into `duDebugDrawTileCacheLayerRegions`, after that of "Immediate spell skip".
+The code for graded traces, `native/easy_lessons.c`, sits 0x100 bytes into `duDebugDrawTileCacheLayerRegions`, after that of "Immediate spell skip".
 
-Emulated with Unicorn inside the complete library, on ARM64 and x86-64, original and patched: 603 cases each, covering the circle's grade with random ranges, the two durations, the three gesture types, a tap on the button through the game's own handler, and grades of traces drawn by hand. The questions add 700 cases each: 300 of `QuizVC`, and 400 friendship rounds compared with the result of the game's own `getChoiceResults` for every answer. All matched. The grade ranges, the views, the button, the tag points and the attribute levels were stand-ins. The repository owner has since tested it in the game.
+Emulated with Unicorn inside the complete library, on ARM64 and x86-64, original and patched. Graded traces: 400 cases each, covering the three gesture types, a tap on the button through the game's own handler, and grades of traces drawn by hand. Focus circle: 612 cases each, covering the drawing and the grade at every place that asks for it, with lists that start with a failing grade and with equal points, as the game's may; the dashes were also made with the game's own `drawSegment`. Questions: 700 cases each, 300 of `QuizVC`, and 400 friendship rounds compared with the result of the game's own `getChoiceResults` for every answer. All matched. The grade ranges, the views, the button, the tag points and the attribute levels were stand-ins.
+
+In the game, the repository owner has confirmed the speed of the Focus circle. The first two versions of its target were wrong: 1.13 to 1.16.0 made the moving line thicker, and 1.16.1 widened the failing zone inside the inner circle, because it took the grade with the most points for the zone. The current target has not been run in the game.
 
 ## Save export and import
 

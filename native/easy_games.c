@@ -3,7 +3,7 @@
 #define H __attribute__((visibility("hidden")))
 #define USED H __attribute__((used))
 #define AT(p, off, type) (*(type *)((char *)(p) + (off)))
-typedef struct { char pad0[0x18]; float min, max; char pad1[0x88 - 0x20]; float points; } Grade;
+typedef struct { char pad0[0x18]; float min, max; char pad1[2], inTheZone, pad2[0x88 - 0x23]; float points; } Grade;
 typedef struct { char pad[0x18]; Grade **begin, **end; } GradeSet;
 extern H void setDuration(void *clock, float seconds, int flag);                          // ClockLabel
 extern H void startClock(void *clock, long milliseconds, long other);                     // ClockLabel::start
@@ -23,10 +23,12 @@ USED void *targetsTimer(void *node, const void *name, void *parent, char *vc) {
     return getClock(node, name, parent);
 }
 
-// DragFocusTarget: a hit gets the grade with the most points whatever the size of the ring, which stays green.
+// DragFocusTarget: a hit gets the best grade of those the game marks "inTheZone", whatever the size of the ring, which
+// stays green.
 USED const Grade *anyHitIsBest(const GradeSet *set, float amount) {
     const Grade *best = 0;
-    for (Grade **g = set->begin; g != set->end; g++) if (!best || (*g)->points > best->points) best = *g;
+    for (Grade **g = set->begin; g != set->end; g++)
+        if ((*g)->inTheZone && (!best || (*g)->points > best->points)) best = *g;
     return best ? best : getGradeForAmount(set, amount);
 }
 
