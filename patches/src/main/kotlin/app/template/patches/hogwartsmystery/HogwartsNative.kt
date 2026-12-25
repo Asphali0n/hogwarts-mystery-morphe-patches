@@ -29,7 +29,6 @@ internal val hogwartsCompatibility = Compatibility(
         AppTarget(
             version = VERSION,
             versionCodes = PotterAbi.entries.associate { it.abi to VERSION_CODE },
-            isExperimental = true,
             description = "Requires the original 7.4.2 APKM and an ARM64 or x86_64 device.",
         ),
     ),

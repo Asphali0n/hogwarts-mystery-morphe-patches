@@ -19,7 +19,7 @@ https://github.com/Asphali0n/hogwarts-mystery-morphe-patches
 - **Game version 7.4.2 (7040200) only, except for "Save export and import", which accepts any version.** Every other patch checks the package version and the SHA-256 of `libpotter.so`, and refuses any other build.
 - The **full original APKM** from APKMirror (`com.tinyco.potter_7.4.2-7040200_3arch_7dpi_…_apkmirror.com.apkm`), not an APK pulled from a phone or modified by another tool.
 - An ARM64 phone or an x86-64 emulator. ARMv7 is not supported.
-- The target is marked experimental: in Morphe Manager, enable experimental app versions for this source. If needed, turn on Expert mode to select the APKM.
+- Use version 7.4.2 of the game. If needed, turn on Expert mode in Morphe Manager to select the APKM.
 
 ## Patches
 
