@@ -225,6 +225,20 @@ The v1.5.0 code, which kept gems at their original amount, was emulated with Uni
 
 The v1.6.0 code, which also multiplies gems, was later emulated the same way: 360 cases per architecture before patching and for each of the multipliers 1, 10, 1000, 100000 and 5000000. All matched. With 2147483647 the overflow described above appears.
 
+## Friendship experience multiplier
+
+Every reward goes through `HPPlayer::applyRewardWithTracking`, which passes the friendship experience of each character to `CompanionState::addRelationshipXp`. The patch multiplies the amount just before the game's own charisma bonus. The screens that announce the gain read the same reward themselves, so they are changed the same way: `SocialEncounterCompleteVC`, `DateEncounterCompleteVC`, `CompanionXPRewardVC` and the progress bars of study sessions. Lists that show a reward before it is earned keep the original amount.
+
+One gain is limited, for two reasons. The result screens build an animation for every level or threshold crossed, which would hang with a very large amount. And after the maximum level, `addOngoingFriendshipXp` gives one reward per gain however large it is. So a gain goes at most to the maximum level (each level crossed still gives its reward, in `CompanionState::levelUp`) or, after it, across one threshold, with the rest kept below the next one. A gain is never smaller than the original one.
+
+The reward given after the maximum level is picked on the result screen before the experience is granted. When none was picked, the game applies an empty reward. In that case the multiplied gain stops just before the threshold.
+
+The `multiplier` option accepts a whole number from 1 (default 10) to 2147483647, which "No limit" stands for, and is written as the last four bytes of the added code. "Star rewards multiplier" also multiplies any friendship experience in the star rewards; with both patches the two factors apply. The amounts sent to the game's analytics are the original ones.
+
+The added code is `native/friendship_xp.c`. It replaces the start of `btGjkEpaSolver2::SignedDistance` (sphere version), which has no reference in either library.
+
+Emulated with Unicorn inside the complete library, on ARM64 and x86-64, before patching and with the multipliers 1, 2, 10, 1000 and 2147483647: about 2,780 checks each, with the game's own bonus arithmetic and `addRelationshipXp`. All matched, and each screen gave the same amount as the grant. The levels, thresholds, bonus and views were stand-ins. It has not been run in the game, and the server's reaction is unknown.
+
 ## Unlimited timer toffees
 
 The three toffees share one inventory type, `HPPlayer::INV_TYPE_BOOSTER_TIMERTOFFEE`: `TimerSkipVC::BASIC_TIME_SKIP`, `TimerSkipVC::PREMIUM_TIME_SKIP` and `HPConstants::booster_timerAdd`, which extends a timed quest.
